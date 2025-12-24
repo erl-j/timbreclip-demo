@@ -1,0 +1,888 @@
+<html>
+
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+	<title>TimbreCLIP: Connecting Timbre, Text and Images</title>
+	<style>
+		:root {
+			--text: rgb(55, 53, 47);
+			--text-muted: rgba(55, 53, 47, 0.6);
+			--border: rgba(55, 53, 47, 0.09);
+		}
+
+		*,
+		*::before,
+		*::after {
+			box-sizing: border-box;
+		}
+
+		html,
+		body {
+			margin: 0;
+			padding: 0;
+		}
+
+		body {
+			line-height: 1.5;
+			margin: 2em auto;
+			max-width: 900px;
+			color: var(--text);
+			font-family: Lyon-Text, Georgia, ui-serif, serif;
+		}
+
+		a {
+			color: inherit;
+			text-decoration: underline;
+		}
+
+		h1,
+		h2,
+		h3 {
+			letter-spacing: -0.01em;
+			line-height: 1.2;
+			font-weight: 600;
+			margin-bottom: 0;
+		}
+
+		h1 {
+			font-size: 1.875rem;
+			margin-top: 1.875rem;
+		}
+
+		h2 {
+			font-size: 1.5rem;
+			margin-top: 1.5rem;
+			margin-bottom: 0.5rem;
+		}
+
+		h3 {
+			font-size: 1.25rem;
+			margin-top: 1.25rem;
+		}
+
+		.page-title {
+			font-size: 2.5rem;
+			font-weight: 700;
+			margin: 0 0 0.5em;
+		}
+
+		.page-cover-image {
+			display: block;
+			object-fit: cover;
+			width: 100%;
+			max-height: 30vh;
+			object-position: center 40%;
+		}
+
+		.page-header-icon {
+			font-size: 3rem;
+			margin-bottom: 1rem;
+			margin-top: -0.72em;
+			margin-left: 0.07em;
+		}
+
+		figure {
+			margin: 1em 0;
+			page-break-inside: avoid;
+		}
+
+		figcaption {
+			opacity: 0.5;
+			font-size: 85%;
+			margin-top: 0.5em;
+		}
+
+		img {
+			max-width: 100%;
+		}
+
+		audio {
+			max-width: 100%;
+		}
+
+		p {
+			margin: 0.5em 0;
+		}
+
+		.image {
+			border: none;
+			margin: 1em 0;
+			padding: 0;
+			text-align: center;
+		}
+
+		.indented {
+			padding-left: 1em;
+		}
+
+		details {
+			margin: 1.5em 0;
+		}
+
+		details summary {
+			font-weight: 600;
+			font-size: 1.875em;
+			line-height: 1.3;
+			margin: 0 0 0.5em;
+			cursor: pointer;
+		}
+
+		/* Column layouts */
+		.column-list {
+			display: flex;
+			justify-content: space-between;
+		}
+
+		.column {
+			padding: 0 1em;
+		}
+
+		.column:first-child {
+			padding-left: 0;
+		}
+
+		.column:last-child {
+			padding-right: 0;
+		}
+
+		.col-2 {
+			width: 50%;
+		}
+
+		.col-3 {
+			width: 33.33%;
+		}
+
+		.col-5 {
+			width: 20%;
+		}
+
+		/* Image width classes */
+		.img-sm {
+			width: 144px;
+		}
+
+		.img-md {
+			width: 192px;
+		}
+
+		.img-lg {
+			width: 240px;
+		}
+
+		.img-wide {
+			width: 768px;
+		}
+
+		.img-full {
+			width: 816px;
+		}
+
+		.img-xl {
+			width: 864px;
+		}
+
+		@media print {
+			img {
+				max-height: 100vh;
+				object-fit: contain;
+			}
+
+			@page {
+				margin: 1in;
+			}
+		}
+
+		/* Tables */
+		table {
+			border-collapse: collapse;
+			width: 100%;
+			margin: 0.75em 0;
+		}
+
+		th,
+		td {
+			border: 1px solid var(--border);
+			padding: 0.5em;
+			text-align: center;
+			vertical-align: top;
+		}
+
+		th {
+			background: rgba(55, 53, 47, 0.04);
+			font-weight: 600;
+			white-space: nowrap;
+		}
+
+		td audio {
+			width: 100%;
+			min-width: 150px;
+		}
+
+		.table-scroll {
+			overflow-x: auto;
+			margin: 0.75em 0;
+		}
+
+		.table-scroll table {
+			margin: 0;
+		}
+
+		.audio-table th:first-child {
+			text-align: left;
+		}
+
+		.audio-table td:first-child {
+			text-align: left;
+			font-weight: 500;
+		}
+	</style>
+</head>
+
+<body>
+	<article class="page">
+		<header>
+			<h1 class="page-title">TimbreCLIP: Connecting Timbre, Text and Images</h1>
+		</header>
+		<div class="page-body">
+			<p>This page is the web supplement to the paper <a href="https://arxiv.org/abs/2211.11225">"TimbreCLIP:
+					Connecting Timbre to Text and Images"</a> by Nicolas Jonason and Bob L.T. Sturm (November 2022)</p>
+			<figure class="image">
+				<a href="assets/conceptual_overview_(2).png">
+					<img class="img-wide"
+						src="assets/conceptual_overview_(2).png" />
+				</a>
+			</figure>
+			<p>High level overview of how TimbreCLIP works. One encoder takes text and one encoder takes audio of single
+				instrument notes. Both modalities are projected into a shared latent space. The encoders are trained
+				such that text and audio that belong together project to points that are close in the latent space.</p>
+
+			<details open>
+				<summary>I) Text driven EQ parameterisation</summary>
+				<div class="indented">
+					<p>All sounds used are from the <a href="https://zenodo.org/record/4677097#.Y3jNGOzMIUE">Surge
+							dataset</a>.</p>
+					<figure class="image">
+						<a href="assets/eq_diagram_(8).png">
+							<img class="img-full"
+								src="assets/eq_diagram_(8).png" />
+						</a>
+					</figure>
+					<figure class="image">
+						<a href="assets/EQ.png">
+							<img class="img-full"
+								src="assets/EQ.png" />
+						</a>
+					</figure>
+					<p>Spectrograms of 3 different sounds (rows) from the surge dataset before and after text-driven
+						audio equalization with 8 different prompts (columns).</p>
+
+					<div class="table-scroll">
+						<table class="audio-table">
+							<thead>
+								<tr>
+									<th>Sound</th>
+									<th>Source</th>
+									<th>Dark</th>
+									<th>Bright</th>
+									<th>Bass</th>
+									<th>Bells</th>
+									<th>Bells x2</th>
+									<th>Bright Bells</th>
+									<th>Bass x-1</th>
+									<th>Bright - Bass</th>
+								</tr>
+							</thead>
+							<tbody>
+								<tr>
+									<td>Keys-Church</td>
+									<td><audio controls
+											src="assets/Keys-Church_original.wav"></audio>
+									</td>
+									<td><audio controls
+											src="assets/Keys-Church_Dark.wav"></audio>
+									</td>
+									<td><audio controls
+											src="assets/Keys-Church_Bright.wav"></audio>
+									</td>
+									<td><audio controls
+											src="assets/Keys-Church_Bass.wav"></audio>
+									</td>
+									<td><audio controls
+											src="assets/Keys-Church_Bells.wav"></audio>
+									</td>
+									<td><audio controls
+											src="assets/Keys-Church_Bells__2.wav"></audio>
+									</td>
+									<td><audio controls
+											src="assets/Keys-Church_Bright_Bells.wav"></audio>
+									</td>
+									<td><audio controls
+											src="assets/Keys-Church_Bass__-1.wav"></audio>
+									</td>
+									<td><audio controls
+											src="assets/Keys-Church_Bright_-_Bass.wav"></audio>
+									</td>
+								</tr>
+								<tr>
+									<td>Drums-Snare</td>
+									<td><audio controls
+											src="assets/Drums-Snare_original.wav"></audio>
+									</td>
+									<td><audio controls
+											src="assets/Drums-Snare_Dark.wav"></audio>
+									</td>
+									<td><audio controls
+											src="assets/Drums-Snare_Bright.wav"></audio>
+									</td>
+									<td><audio controls
+											src="assets/Drums-Snare_Bass.wav"></audio>
+									</td>
+									<td><audio controls
+											src="assets/Drums-Snare_Bells.wav"></audio>
+									</td>
+									<td><audio controls
+											src="assets/Drums-Snare_Bells__2.wav"></audio>
+									</td>
+									<td><audio controls
+											src="assets/Drums-Snare_Bright_Bells.wav"></audio>
+									</td>
+									<td><audio controls
+											src="assets/Drums-Snare_Bass__-1.wav"></audio>
+									</td>
+									<td><audio controls
+											src="assets/Drums-Snare_Bright_-_Bass.wav"></audio>
+									</td>
+								</tr>
+								<tr>
+									<td>Plucks-Like-Piano</td>
+									<td><audio controls
+											src="assets/Plucks-Like-Piano_original.wav"></audio>
+									</td>
+									<td><audio controls
+											src="assets/Plucks-Like-Piano_Dark.wav"></audio>
+									</td>
+									<td><audio controls
+											src="assets/Plucks-Like-Piano_Bright.wav"></audio>
+									</td>
+									<td><audio controls
+											src="assets/Plucks-Like-Piano_Bass.wav"></audio>
+									</td>
+									<td><audio controls
+											src="assets/Plucks-Like-Piano_Bells.wav"></audio>
+									</td>
+									<td><audio controls
+											src="assets/Plucks-Like-Piano_Bells__2.wav"></audio>
+									</td>
+									<td><audio controls
+											src="assets/Plucks-Like-Piano_Bright_Bells.wav"></audio>
+									</td>
+									<td><audio controls
+											src="assets/Plucks-Like-Piano_Bass__-1.wav"></audio>
+									</td>
+									<td><audio controls
+											src="assets/Plucks-Like-Piano_Bright_-_Bass.wav"></audio>
+									</td>
+								</tr>
+							</tbody>
+						</table>
+					</div>
+				</div>
+			</details>
+
+			<details open>
+				<summary>II) Timbre to image generation</summary>
+				<div class="indented">
+					<h2>A) Timbre Visualisation</h2>
+					<p><strong>Template: </strong><em>"A 3D render of a &lt;keyword&gt;, trending pinterest
+							aesthetic"</em></p>
+					<p><strong>Keywords</strong>: <em>bass guitar, acoustic guitar, piano keyboard, flute, pipe organ,
+							reed instrument, violin, cello, viola, saxophone, woodwind, trumpet, accordion, trombone,
+							tuba, clarinet, clavinet, mallets, marimba, kalimba, xylophone, bell, electric guitar,
+							human.</em></p>
+					<p>All sounds are from the <a href="https://magenta.tensorflow.org/datasets/nsynth">NSynth
+							dataset</a>.</p>
+
+					<table class="audio-table">
+						<thead>
+							<tr>
+								<th>Instrument</th>
+								<th>Sample 1</th>
+								<th>Sample 2</th>
+								<th>Sample 3</th>
+							</tr>
+						</thead>
+						<tbody>
+							<tr>
+								<td>Bass</td>
+								<td>
+									<a
+										href="assets/bass_electronic_018-044-075.png"><img
+											class="img-sm"
+											src="assets/bass_electronic_018-044-075.png" /></a>
+									<audio controls
+										src="assets/bass_electronic_018-044-075.wav"></audio>
+								</td>
+								<td>
+									<a
+										href="assets/bass_electronic_018-058-100.png"><img
+											class="img-sm"
+											src="assets/bass_electronic_018-058-100.png" /></a>
+									<audio controls
+										src="assets/bass_electronic_018-058-100.wav"></audio>
+								</td>
+								<td>
+									<a
+										href="assets/bass_electronic_027-028-050.png"><img
+											class="img-sm"
+											src="assets/bass_electronic_027-028-050.png" /></a>
+									<audio controls
+										src="assets/bass_electronic_027-028-050.wav"></audio>
+								</td>
+							</tr>
+							<tr>
+								<td>Brass</td>
+								<td>
+									<a
+										href="assets/brass_acoustic_006-044-025.png"><img
+											class="img-sm"
+											src="assets/brass_acoustic_006-044-025.png" /></a>
+									<audio controls
+										src="assets/brass_acoustic_006-044-025.wav"></audio>
+								</td>
+								<td>
+									<a
+										href="assets/brass_acoustic_006-046-025.png"><img
+											class="img-sm"
+											src="assets/brass_acoustic_006-046-025.png" /></a>
+									<audio controls
+										src="assets/brass_acoustic_006-046-025.wav"></audio>
+								</td>
+								<td>
+									<a
+										href="assets/brass_acoustic_006-070-127.png"><img
+											class="img-sm"
+											src="assets/brass_acoustic_006-070-127.png" /></a>
+									<audio controls
+										src="assets/brass_acoustic_006-070-127.wav"></audio>
+								</td>
+							</tr>
+							<tr>
+								<td>Flute</td>
+								<td>
+									<a
+										href="assets/flute_acoustic_002-079-100.png"><img
+											class="img-sm"
+											src="assets/flute_acoustic_002-079-100.png" /></a>
+									<audio controls
+										src="assets/flute_acoustic_002-079-100.wav"></audio>
+								</td>
+								<td>
+									<a
+										href="assets/flute_acoustic_002-098-025.png"><img
+											class="img-sm"
+											src="assets/flute_acoustic_002-098-025.png" /></a>
+									<audio controls
+										src="assets/flute_acoustic_002-098-025.wav"></audio>
+								</td>
+								<td>
+									<a
+										href="assets/flute_synthetic_000-045-127.png"><img
+											class="img-sm"
+											src="assets/flute_synthetic_000-045-127.png" /></a>
+									<audio controls
+										src="assets/flute_synthetic_000-045-127.wav"></audio>
+								</td>
+							</tr>
+							<tr>
+								<td>Guitar</td>
+								<td>
+									<a
+										href="assets/guitar_acoustic_010-068-075.png"><img
+											class="img-sm"
+											src="assets/guitar_acoustic_010-068-075.png" /></a>
+									<audio controls
+										src="assets/guitar_acoustic_010-068-075.wav"></audio>
+								</td>
+								<td>
+									<a
+										href="assets/guitar_acoustic_014-021-025.png"><img
+											class="img-sm"
+											src="assets/guitar_acoustic_014-021-025.png" /></a>
+									<audio controls
+										src="assets/guitar_acoustic_014-021-025.wav"></audio>
+								</td>
+								<td>
+									<a
+										href="assets/guitar_acoustic_014-085-050.png"><img
+											class="img-sm"
+											src="assets/guitar_acoustic_014-085-050.png" /></a>
+									<audio controls
+										src="assets/guitar_acoustic_014-085-050.wav"></audio>
+								</td>
+							</tr>
+							<tr>
+								<td>Keyboard</td>
+								<td>
+									<a
+										href="assets/keyboard_acoustic_004-083-050.png"><img
+											class="img-sm"
+											src="assets/keyboard_acoustic_004-083-050.png" /></a>
+									<audio controls
+										src="assets/keyboard_acoustic_004-083-050.wav"></audio>
+								</td>
+								<td>
+									<a
+										href="assets/keyboard_electronic_001-040-075.png"><img
+											class="img-sm"
+											src="assets/keyboard_electronic_001-040-075.png" /></a>
+									<audio controls
+										src="assets/keyboard_electronic_001-040-075.wav"></audio>
+								</td>
+								<td>
+									<a
+										href="assets/keyboard_electronic_001-107-100.png"><img
+											class="img-sm"
+											src="assets/keyboard_electronic_001-107-100.png" /></a>
+									<audio controls
+										src="assets/keyboard_electronic_001-107-100.wav"></audio>
+								</td>
+							</tr>
+							<tr>
+								<td>Mallet</td>
+								<td>
+									<a
+										href="assets/mallet_acoustic_047-107-025.png"><img
+											class="img-sm"
+											src="assets/mallet_acoustic_047-107-025.png" /></a>
+									<audio controls
+										src="assets/mallet_acoustic_047-107-025.wav"></audio>
+								</td>
+								<td>
+									<a
+										href="assets/mallet_acoustic_056-045-127.png"><img
+											class="img-sm"
+											src="assets/mallet_acoustic_056-045-127.png" /></a>
+									<audio controls
+										src="assets/mallet_acoustic_056-045-127.wav"></audio>
+								</td>
+								<td>
+									<a
+										href="assets/mallet_acoustic_062-105-075.png"><img
+											class="img-sm"
+											src="assets/mallet_acoustic_062-105-075.png" /></a>
+									<audio controls
+										src="assets/mallet_acoustic_062-105-075.wav"></audio>
+								</td>
+							</tr>
+							<tr>
+								<td>Organ</td>
+								<td>
+									<a
+										href="assets/organ_electronic_001-090-025.png"><img
+											class="img-sm"
+											src="assets/organ_electronic_001-090-025.png" /></a>
+									<audio controls
+										src="assets/organ_electronic_001-090-025.wav"></audio>
+								</td>
+								<td>
+									<a
+										href="assets/organ_electronic_007-010-127.png"><img
+											class="img-sm"
+											src="assets/organ_electronic_007-010-127.png" /></a>
+									<audio controls
+										src="assets/organ_electronic_007-010-127.wav"></audio>
+								</td>
+								<td>
+									<a
+										href="assets/organ_electronic_028-087-050.png"><img
+											class="img-sm"
+											src="assets/organ_electronic_028-087-050.png" /></a>
+									<audio controls
+										src="assets/organ_electronic_028-087-050.wav"></audio>
+								</td>
+							</tr>
+							<tr>
+								<td>Reed</td>
+								<td>
+									<a
+										href="assets/reed_acoustic_011-062-127.png"><img
+											class="img-sm"
+											src="assets/reed_acoustic_011-062-127.png" /></a>
+									<audio controls
+										src="assets/reed_acoustic_011-062-127.wav"></audio>
+								</td>
+								<td>
+									<a
+										href="assets/reed_acoustic_018-062-050.png"><img
+											class="img-sm"
+											src="assets/reed_acoustic_018-062-050.png" /></a>
+									<audio controls
+										src="assets/reed_acoustic_018-062-050.wav"></audio>
+								</td>
+								<td>
+									<a
+										href="assets/reed_acoustic_023-079-100.png"><img
+											class="img-sm"
+											src="assets/reed_acoustic_023-079-100.png" /></a>
+									<audio controls
+										src="assets/reed_acoustic_023-079-100.wav"></audio>
+								</td>
+							</tr>
+							<tr>
+								<td>String</td>
+								<td>
+									<a
+										href="assets/string_acoustic_012-026-025.png"><img
+											class="img-sm"
+											src="assets/string_acoustic_012-026-025.png" /></a>
+									<audio controls
+										src="assets/string_acoustic_012-026-025.wav"></audio>
+								</td>
+								<td>
+									<a
+										href="assets/string_acoustic_014-054-100.png"><img
+											class="img-sm"
+											src="assets/string_acoustic_014-054-100.png" /></a>
+									<audio controls
+										src="assets/string_acoustic_014-054-100.wav"></audio>
+								</td>
+								<td>
+									<a
+										href="assets/string_acoustic_057-064-025.png"><img
+											class="img-sm"
+											src="assets/string_acoustic_057-064-025.png" /></a>
+									<audio controls
+										src="assets/string_acoustic_057-064-025.wav"></audio>
+								</td>
+							</tr>
+							<tr>
+								<td>Vocal</td>
+								<td>
+									<a
+										href="assets/vocal_acoustic_000-054-100.png"><img
+											class="img-sm"
+											src="assets/vocal_acoustic_000-054-100.png" /></a>
+									<audio controls
+										src="assets/vocal_acoustic_000-054-100.wav"></audio>
+								</td>
+								<td>
+									<a
+										href="assets/vocal_synthetic_003-076-075.png"><img
+											class="img-sm"
+											src="assets/vocal_synthetic_003-076-075.png" /></a>
+									<audio controls
+										src="assets/vocal_synthetic_003-076-075.wav"></audio>
+								</td>
+								<td></td>
+							</tr>
+						</tbody>
+					</table>
+
+					<h2>B) Audio effect visualisation</h2>
+					<p><strong>Template: </strong><em>"A 3D render of a &lt;keyword&gt; flower, trending pinterest
+							aesthetic"</em></p>
+					<p><strong>Keywords</strong>: <em>soft, hard, rough, smooth, glowing, textured, noisy, organic,
+							metallic, repeating, epic, distorted.</em></p>
+
+					<table class="audio-table">
+						<thead>
+							<tr>
+								<th>Effect</th>
+								<th>Clean</th>
+								<th>0.2</th>
+								<th>0.3</th>
+								<th>0.4</th>
+								<th>0.5</th>
+							</tr>
+						</thead>
+						<tbody>
+							<tr>
+								<td>Distortion</td>
+								<td>
+									<a href="assets/clean.png"><img
+											class="img-sm"
+											src="assets/clean.png" /></a>
+									<audio controls
+										src="assets/clean.wav"></audio>
+								</td>
+								<td>
+									<a
+										href="assets/clip_threshold_0.9.png"><img
+											class="img-sm"
+											src="assets/clip_threshold_0.9.png" /></a>
+									<audio controls
+										src="assets/clip_threshold_0.9.wav"></audio>
+								</td>
+								<td>
+									<a
+										href="assets/clip_threshold_0.8.png"><img
+											class="img-sm"
+											src="assets/clip_threshold_0.8.png" /></a>
+									<audio controls
+										src="assets/clip_threshold_0.8.wav"></audio>
+								</td>
+								<td>
+									<a
+										href="assets/clip_threshold_0.7.png"><img
+											class="img-sm"
+											src="assets/clip_threshold_0.7.png" /></a>
+									<audio controls
+										src="assets/clip_threshold_0.7.wav"></audio>
+								</td>
+								<td>
+									<a
+										href="assets/clip_threshold_0.6.png"><img
+											class="img-sm"
+											src="assets/clip_threshold_0.6.png" /></a>
+									<audio controls
+										src="assets/clip_threshold_0.6.wav"></audio>
+								</td>
+							</tr>
+							<tr>
+								<td>Delay</td>
+								<td>
+									<a href="assets/clean%201.png"><img
+											class="img-sm"
+											src="assets/clean%201.png" /></a>
+									<audio controls
+										src="assets/clean%201.wav"></audio>
+								</td>
+								<td>
+									<a
+										href="assets/delay_wet_mix_0.2.png"><img
+											class="img-sm"
+											src="assets/delay_wet_mix_0.2.png" /></a>
+									<audio controls
+										src="assets/delay_wet_mix_0.2.wav"></audio>
+								</td>
+								<td>
+									<a
+										href="assets/delay_wet_mix_0.3.png"><img
+											class="img-sm"
+											src="assets/delay_wet_mix_0.3.png" /></a>
+									<audio controls
+										src="assets/delay_wet_mix_0.3.wav"></audio>
+								</td>
+								<td>
+									<a
+										href="assets/delay_wet_mix_0.4.png"><img
+											class="img-sm"
+											src="assets/delay_wet_mix_0.4.png" /></a>
+									<audio controls
+										src="assets/delay_wet_mix_0.4.wav"></audio>
+								</td>
+								<td>
+									<a
+										href="assets/delay_wet_mix_0.5.png"><img
+											class="img-sm"
+											src="assets/delay_wet_mix_0.5.png" /></a>
+									<audio controls
+										src="assets/delay_wet_mix_0.5.wav"></audio>
+								</td>
+							</tr>
+							<tr>
+								<td>Chorus</td>
+								<td>
+									<a href="assets/clean%202.png"><img
+											class="img-sm"
+											src="assets/clean%202.png" /></a>
+									<audio controls
+										src="assets/clean%202.wav"></audio>
+								</td>
+								<td>
+									<a
+										href="assets/chorus_wet_mix_0.2.png"><img
+											class="img-sm"
+											src="assets/chorus_wet_mix_0.2.png" /></a>
+									<audio controls
+										src="assets/chorus_wet_mix_0.2.wav"></audio>
+								</td>
+								<td>
+									<a
+										href="assets/chorus_wet_mix_0.3.png"><img
+											class="img-sm"
+											src="assets/chorus_wet_mix_0.3.png" /></a>
+									<audio controls
+										src="assets/chorus_wet_mix_0.3.wav"></audio>
+								</td>
+								<td>
+									<a
+										href="assets/chorus_wet_mix_0.4.png"><img
+											class="img-sm"
+											src="assets/chorus_wet_mix_0.4.png" /></a>
+									<audio controls
+										src="assets/chorus_wet_mix_0.4.wav"></audio>
+								</td>
+								<td>
+									<a
+										href="assets/chorus_wet_mix_0.5.png"><img
+											class="img-sm"
+											src="assets/chorus_wet_mix_0.5.png" /></a>
+									<audio controls
+										src="assets/chorus_wet_mix_0.5.wav"></audio>
+								</td>
+							</tr>
+							<tr>
+								<td>Reverb</td>
+								<td>
+									<a href="assets/clean%203.png"><img
+											class="img-sm"
+											src="assets/clean%203.png" /></a>
+									<audio controls
+										src="assets/clean%203.wav"></audio>
+								</td>
+								<td>
+									<a
+										href="assets/reverb_wet_mix_0.2.png"><img
+											class="img-sm"
+											src="assets/reverb_wet_mix_0.2.png" /></a>
+									<audio controls
+										src="assets/reverb_wet_mix_0.2.wav"></audio>
+								</td>
+								<td>
+									<a
+										href="assets/reverb_wet_mix_0.3.png"><img
+											class="img-sm"
+											src="assets/reverb_wet_mix_0.3.png" /></a>
+									<audio controls
+										src="assets/reverb_wet_mix_0.3.wav"></audio>
+								</td>
+								<td>
+									<a
+										href="assets/reverb_wet_mix_0.4.png"><img
+											class="img-sm"
+											src="assets/reverb_wet_mix_0.4.png" /></a>
+									<audio controls
+										src="assets/reverb_wet_mix_0.4.wav"></audio>
+								</td>
+								<td>
+									<a
+										href="assets/reverb_wet_mix_0.5.png"><img
+											class="img-sm"
+											src="assets/reverb_wet_mix_0.5.png" /></a>
+									<audio controls
+										src="assets/reverb_wet_mix_0.5.wav"></audio>
+								</td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+			</details>
+
+			<details open>
+				<summary>III) Text attributes used in training</summary>
+				<div class="indented">
+					<figure class="image">
+						<a href="assets/Text_attributes_(5).png">
+							<img class="img-xl"
+								src="assets/Text_attributes_(5).png" />
+						</a>
+					</figure>
+				</div>
+			</details>
+		</div>
+	</article>
+</body>
+
+</html>

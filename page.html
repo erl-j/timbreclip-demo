@@ -1,0 +1,726 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>TimbreCLIP: Connecting Timbre, Text and Images</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	justify-content: space-between;
+}
+
+.column {
+	padding: 0 1em;
+}
+
+.column:first-child {
+	padding-left: 0;
+}
+
+.column:last-child {
+	padding-right: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding: 0.125rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+	border-collapse: collapse;
+}
+
+table {
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	transform: scale(1.5);
+	margin-right: 0.6em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	display: block;
+	position: relative;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	overflow: hidden;
+	max-height: 4.5em;
+	word-break: break-word;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style></head><body><article id="2d3e974a-316e-8176-954b-ec67b4605f2c" class="page serif"><header><img class="page-cover-image" src="https://www.notion.so/images/page-cover/gradients_5.png" style="object-position:center 40%"/><div class="page-header-icon page-header-icon-with-cover"><span class="icon">🖇️</span></div><h1 class="page-title" dir="auto">TimbreCLIP: Connecting Timbre, Text and Images</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><div style="display:contents" dir="ltr"><figure id="2d3e974a-316e-8156-b5c6-e78de3e7513a" class="image"><a href="TimbreCLIP%20Connecting%20Timbre,%20Text%20and%20Images/conceptual_overview_(2).png"><img style="width:768px" src="TimbreCLIP%20Connecting%20Timbre,%20Text%20and%20Images/conceptual_overview_(2).png"/></a></figure></div><div style="display:contents" dir="auto"><p id="2d3e974a-316e-81b5-89bb-cbd1009c2801" class="">High level overview of how TimbreCLIP works. One encoder takes text and<br/>one encoder takes audio of single instrument notes. Both modalities are projected into a shared latent space. The encoders are trained such that text and audio that belong together project to points that are close in the latent space</p></div><div style="display:contents" dir="auto"><details open=""><summary style="font-weight:600;font-size:1.875em;line-height:1.3;margin:0">I) Text driven EQ parameterisation</summary><div class="indented"><div style="display:contents" dir="auto"><p id="2d3e974a-316e-813c-8ea1-e76cb6d1878a" class="">All sounds used are from the <a href="https://zenodo.org/record/4677097#.Y3jNGOzMIUE">Surge dataset</a>.</p></div><div style="display:contents" dir="ltr"><figure id="2d3e974a-316e-81a4-aa34-fb233493848f" class="image"><a href="TimbreCLIP%20Connecting%20Timbre,%20Text%20and%20Images/eq_diagram_(8).png"><img style="width:816px" src="TimbreCLIP%20Connecting%20Timbre,%20Text%20and%20Images/eq_diagram_(8).png"/></a></figure></div><div style="display:contents" dir="ltr"><figure id="2d3e974a-316e-81f6-8197-d2e8446d6137" class="image"><a href="TimbreCLIP%20Connecting%20Timbre,%20Text%20and%20Images/EQ.png"><img style="width:816px" src="TimbreCLIP%20Connecting%20Timbre,%20Text%20and%20Images/EQ.png"/></a></figure></div><div style="display:contents" dir="auto"><p id="2d3e974a-316e-8196-8121-f2d1d7871ae5" class="">Spectrograms of 3 different sounds (rows) from the surge dataset before and after text-driven audio equalization with 8 different prompts (columns).</p></div><div style="display:contents" dir="auto"><h3 id="2d3e974a-316e-8125-9042-d1da45853813" class="">Keys-Church</h3></div><div style="display:contents" dir="auto"><p id="2d3e974a-316e-8102-aa8e-ec42bc4980e9" class="">Source</p></div><div style="display:contents" dir="ltr"><figure id="2d3e974a-316e-8122-adcf-d9da023feefb"><div class="source"><a href="TimbreCLIP%20Connecting%20Timbre,%20Text%20and%20Images/Keys-Church_original.wav">https://s3-us-west-2.amazonaws.com/secure.notion-static.com/f6b3d50e-bc46-4389-a4ec-76e5179d37a5/Keys-Church_original.wav</a></div></figure></div><div style="display:contents" dir="auto"><p id="2d3e974a-316e-816c-9743-d18f3dc15254" class="">Dark</p></div><div style="display:contents" dir="ltr"><figure id="2d3e974a-316e-81af-99aa-d278171d4dce"><div class="source"><a href="TimbreCLIP%20Connecting%20Timbre,%20Text%20and%20Images/Keys-Church_Dark.wav">https://s3-us-west-2.amazonaws.com/secure.notion-static.com/0c99189b-3f32-48ed-accf-38225775ede9/Keys-Church_Dark.wav</a></div></figure></div><div style="display:contents" dir="auto"><p id="2d3e974a-316e-81bc-a556-f49d831a8a9d" class="">Bright</p></div><div style="display:contents" dir="ltr"><figure id="2d3e974a-316e-81a4-b71e-f1f15fb792cd"><div class="source"><a href="TimbreCLIP%20Connecting%20Timbre,%20Text%20and%20Images/Keys-Church_Bright.wav">https://s3-us-west-2.amazonaws.com/secure.notion-static.com/e18b3ea3-98f5-422f-8672-6d0b4be7986f/Keys-Church_Bright.wav</a></div></figure></div><div style="display:contents" dir="auto"><p id="2d3e974a-316e-815d-8f23-f10387d4d365" class="">Bass</p></div><div style="display:contents" dir="ltr"><figure id="2d3e974a-316e-8138-a113-cb8ef57806b6"><div class="source"><a href="TimbreCLIP%20Connecting%20Timbre,%20Text%20and%20Images/Keys-Church_Bass.wav">https://s3-us-west-2.amazonaws.com/secure.notion-static.com/f114a6ba-ecac-4002-b5a3-20ecd415da8d/Keys-Church_Bass.wav</a></div></figure></div><div style="display:contents" dir="auto"><p id="2d3e974a-316e-8168-bce8-fab8128d1582" class="">Bells</p></div><div style="display:contents" dir="ltr"><figure id="2d3e974a-316e-812f-8e8b-daccdaa99972"><div class="source"><a href="TimbreCLIP%20Connecting%20Timbre,%20Text%20and%20Images/Keys-Church_Bells.wav">https://s3-us-west-2.amazonaws.com/secure.notion-static.com/7772db11-0826-4d1f-a6b7-a86569ed3f36/Keys-Church_Bells.wav</a></div></figure></div><div style="display:contents" dir="auto"><p id="2d3e974a-316e-8135-bd0a-efbfec331ecf" class="">Bells × 2</p></div><div style="display:contents" dir="ltr"><figure id="2d3e974a-316e-815a-b354-c244e80a784c"><div class="source"><a href="TimbreCLIP%20Connecting%20Timbre,%20Text%20and%20Images/Keys-Church_Bells__2.wav">https://s3-us-west-2.amazonaws.com/secure.notion-static.com/f97d93ff-9ff0-4255-bf6e-3e5bab1cbf10/Keys-Church_Bells__2.wav</a></div></figure></div><div style="display:contents" dir="auto"><p id="2d3e974a-316e-81ba-8f28-eeaf22270f77" class="">Bright Bells</p></div><div style="display:contents" dir="ltr"><figure id="2d3e974a-316e-8130-b5a3-db6eee2d4712"><div class="source"><a href="TimbreCLIP%20Connecting%20Timbre,%20Text%20and%20Images/Keys-Church_Bright_Bells.wav">https://s3-us-west-2.amazonaws.com/secure.notion-static.com/d0eaa9fe-4a24-4972-b0e4-b7ee475dd5f7/Keys-Church_Bright_Bells.wav</a></div></figure></div><div style="display:contents" dir="auto"><p id="2d3e974a-316e-81fa-bb53-de74bf5285ea" class="">Bass × -1</p></div><div style="display:contents" dir="ltr"><figure id="2d3e974a-316e-81a4-9454-c4345728e21a"><div class="source"><a href="TimbreCLIP%20Connecting%20Timbre,%20Text%20and%20Images/Keys-Church_Bass__-1.wav">https://s3-us-west-2.amazonaws.com/secure.notion-static.com/f053becf-b627-4674-a000-25d62f2718d5/Keys-Church_Bass__-1.wav</a></div></figure></div><div style="display:contents" dir="auto"><p id="2d3e974a-316e-8135-8292-fe4b1f8d82c7" class="">Bright - Bass</p></div><div style="display:contents" dir="ltr"><figure id="2d3e974a-316e-817a-b231-d1178fbd52a7"><div class="source"><a href="TimbreCLIP%20Connecting%20Timbre,%20Text%20and%20Images/Keys-Church_Bright_-_Bass.wav">https://s3-us-west-2.amazonaws.com/secure.notion-static.com/92cb611b-06e2-4640-b6f4-8f428b29d70e/Keys-Church_Bright_-_Bass.wav</a></div></figure></div><div style="display:contents" dir="auto"><h3 id="2d3e974a-316e-8129-baa7-e6e2b9dde2fa" class="">Drums-Snare</h3></div><div style="display:contents" dir="auto"><p id="2d3e974a-316e-81e6-b9ed-e35fa5e2e62f" class="">Source</p></div><div style="display:contents" dir="ltr"><figure id="2d3e974a-316e-8141-a520-e1fb6c569ac3"><div class="source"><a href="TimbreCLIP%20Connecting%20Timbre,%20Text%20and%20Images/Drums-Snare_original.wav">https://s3-us-west-2.amazonaws.com/secure.notion-static.com/5384abc2-a10a-4217-ac5a-19da1c5f6498/Drums-Snare_original.wav</a></div></figure></div><div style="display:contents" dir="auto"><p id="2d3e974a-316e-8186-9c94-c1f04370a3d2" class="">Dark</p></div><div style="display:contents" dir="ltr"><figure id="2d3e974a-316e-813e-9449-d4189508c850"><div class="source"><a href="TimbreCLIP%20Connecting%20Timbre,%20Text%20and%20Images/Drums-Snare_Dark.wav">https://s3-us-west-2.amazonaws.com/secure.notion-static.com/f5a9e48b-5ac9-4db7-9f10-011fa7d6520c/Drums-Snare_Dark.wav</a></div></figure></div><div style="display:contents" dir="auto"><p id="2d3e974a-316e-810e-ba91-fd6ffeec3a2a" class="">Bright</p></div><div style="display:contents" dir="ltr"><figure id="2d3e974a-316e-815d-913d-c6dd5440e622"><div class="source"><a href="TimbreCLIP%20Connecting%20Timbre,%20Text%20and%20Images/Drums-Snare_Bright.wav">https://s3-us-west-2.amazonaws.com/secure.notion-static.com/1e4a9a13-7610-4c59-9046-45173fdb930e/Drums-Snare_Bright.wav</a></div></figure></div><div style="display:contents" dir="auto"><p id="2d3e974a-316e-81f5-828e-f8b508ace910" class="">Bass</p></div><div style="display:contents" dir="ltr"><figure id="2d3e974a-316e-81c5-82eb-c803afc837fb"><div class="source"><a href="TimbreCLIP%20Connecting%20Timbre,%20Text%20and%20Images/Drums-Snare_Bass.wav">https://s3-us-west-2.amazonaws.com/secure.notion-static.com/60ba0501-0d51-4a91-897a-720101320749/Drums-Snare_Bass.wav</a></div></figure></div><div style="display:contents" dir="auto"><p id="2d3e974a-316e-81be-bf3a-e5180d7b2921" class="">Bells</p></div><div style="display:contents" dir="ltr"><figure id="2d3e974a-316e-81bb-af3a-ede7fbf6dd38"><div class="source"><a href="TimbreCLIP%20Connecting%20Timbre,%20Text%20and%20Images/Drums-Snare_Bells.wav">https://s3-us-west-2.amazonaws.com/secure.notion-static.com/e41bfe1c-8358-4a2d-9632-be234d9017ee/Drums-Snare_Bells.wav</a></div></figure></div><div style="display:contents" dir="auto"><p id="2d3e974a-316e-8195-bd94-e3ebedf1746b" class="">Bells × 2</p></div><div style="display:contents" dir="ltr"><figure id="2d3e974a-316e-81e3-b516-d7836ec4f307"><div class="source"><a href="TimbreCLIP%20Connecting%20Timbre,%20Text%20and%20Images/Drums-Snare_Bells__2.wav">https://s3-us-west-2.amazonaws.com/secure.notion-static.com/7e7376a1-1b34-4a68-b616-281db8c11916/Drums-Snare_Bells__2.wav</a></div></figure></div><div style="display:contents" dir="auto"><p id="2d3e974a-316e-8110-889e-c04ef134a95f" class="">Bright Bells</p></div><div style="display:contents" dir="ltr"><figure id="2d3e974a-316e-81c4-b39c-e115d3ad78e2"><div class="source"><a href="TimbreCLIP%20Connecting%20Timbre,%20Text%20and%20Images/Drums-Snare_Bright_Bells.wav">https://s3-us-west-2.amazonaws.com/secure.notion-static.com/4e5dd963-49f8-435b-9a10-e1f98f57fdcb/Drums-Snare_Bright_Bells.wav</a></div></figure></div><div style="display:contents" dir="auto"><p id="2d3e974a-316e-819b-ba7c-e2b89b06b6ec" class="">Bass × -1</p></div><div style="display:contents" dir="ltr"><figure id="2d3e974a-316e-813a-a1ca-d66ef14f41ac"><div class="source"><a href="TimbreCLIP%20Connecting%20Timbre,%20Text%20and%20Images/Drums-Snare_Bass__-1.wav">https://s3-us-west-2.amazonaws.com/secure.notion-static.com/e07857ed-a17d-441e-80f6-772e14dc0ed0/Drums-Snare_Bass__-1.wav</a></div></figure></div><div style="display:contents" dir="auto"><p id="2d3e974a-316e-81d2-8f09-d571e16ae627" class="">Bright - Bass</p></div><div style="display:contents" dir="ltr"><figure id="2d3e974a-316e-81c3-82f2-eeaaecaaf170"><div class="source"><a href="TimbreCLIP%20Connecting%20Timbre,%20Text%20and%20Images/Drums-Snare_Bright_-_Bass.wav">https://s3-us-west-2.amazonaws.com/secure.notion-static.com/f05c2063-1927-4212-88be-74a1c8d7633a/Drums-Snare_Bright_-_Bass.wav</a></div></figure></div><div style="display:contents" dir="auto"><h2 id="2d3e974a-316e-814b-b376-e97194e809ca" class="">Plucks-Like-Piano</h2></div><div style="display:contents" dir="auto"><p id="2d3e974a-316e-8131-b325-cb9641dca62c" class="">Source</p></div><div style="display:contents" dir="ltr"><figure id="2d3e974a-316e-810e-bb36-c0c6d985c4ef"><div class="source"><a href="TimbreCLIP%20Connecting%20Timbre,%20Text%20and%20Images/Plucks-Like-Piano_original.wav">https://s3-us-west-2.amazonaws.com/secure.notion-static.com/109c87fc-1b04-4841-a0ef-f5212fd75396/Plucks-Like-Piano_original.wav</a></div></figure></div><div style="display:contents" dir="auto"><p id="2d3e974a-316e-81f1-a31a-f699ec2a5c24" class="">Dark</p></div><div style="display:contents" dir="ltr"><figure id="2d3e974a-316e-819d-a3e6-ca562958db2b"><div class="source"><a href="TimbreCLIP%20Connecting%20Timbre,%20Text%20and%20Images/Plucks-Like-Piano_Dark.wav">https://s3-us-west-2.amazonaws.com/secure.notion-static.com/f153d01c-9fc8-40e8-bb09-7a31e38e5ee9/Plucks-Like-Piano_Dark.wav</a></div></figure></div><div style="display:contents" dir="auto"><p id="2d3e974a-316e-8183-977c-db90c464a8ca" class="">Bright</p></div><div style="display:contents" dir="ltr"><figure id="2d3e974a-316e-81af-ae5a-edb90017b30d"><div class="source"><a href="TimbreCLIP%20Connecting%20Timbre,%20Text%20and%20Images/Plucks-Like-Piano_Bright.wav">https://s3-us-west-2.amazonaws.com/secure.notion-static.com/5664cdbc-8f89-4088-9b4a-64683edc3029/Plucks-Like-Piano_Bright.wav</a></div></figure></div><div style="display:contents" dir="auto"><p id="2d3e974a-316e-81a5-bf10-e5301e5a32e9" class="">Bass</p></div><div style="display:contents" dir="ltr"><figure id="2d3e974a-316e-81e0-aec7-ff1b169890e4"><div class="source"><a href="TimbreCLIP%20Connecting%20Timbre,%20Text%20and%20Images/Plucks-Like-Piano_Bass.wav">https://s3-us-west-2.amazonaws.com/secure.notion-static.com/a77a3648-c160-49a8-a29a-f53ed39dea02/Plucks-Like-Piano_Bass.wav</a></div></figure></div><div style="display:contents" dir="auto"><p id="2d3e974a-316e-81d9-ba37-f0b546c0a7bd" class="">Bells</p></div><div style="display:contents" dir="ltr"><figure id="2d3e974a-316e-8178-bbdb-fc6049a16342"><div class="source"><a href="TimbreCLIP%20Connecting%20Timbre,%20Text%20and%20Images/Plucks-Like-Piano_Bells.wav">https://s3-us-west-2.amazonaws.com/secure.notion-static.com/c0664eea-a112-42e6-802c-0a1962e56d70/Plucks-Like-Piano_Bells.wav</a></div></figure></div><div style="display:contents" dir="auto"><p id="2d3e974a-316e-8131-92a6-ffe4aa5424d4" class="">Bells × 2</p></div><div style="display:contents" dir="ltr"><figure id="2d3e974a-316e-8184-abdd-f9f38e590d2d"><div class="source"><a href="TimbreCLIP%20Connecting%20Timbre,%20Text%20and%20Images/Plucks-Like-Piano_Bells__2.wav">https://s3-us-west-2.amazonaws.com/secure.notion-static.com/fea2f5a4-44ba-46ed-a3d7-dd4291ba1080/Plucks-Like-Piano_Bells__2.wav</a></div></figure></div><div style="display:contents" dir="auto"><p id="2d3e974a-316e-81b5-933f-cd9eb2ac64fe" class="">Bright Bells</p></div><div style="display:contents" dir="ltr"><figure id="2d3e974a-316e-8103-8f55-fab9c54f160a"><div class="source"><a href="TimbreCLIP%20Connecting%20Timbre,%20Text%20and%20Images/Plucks-Like-Piano_Bright_Bells.wav">https://s3-us-west-2.amazonaws.com/secure.notion-static.com/8c39be1b-155e-4b0f-b482-0e310c74ebc9/Plucks-Like-Piano_Bright_Bells.wav</a></div></figure></div><div style="display:contents" dir="auto"><p id="2d3e974a-316e-8159-8d43-ec3ddf0de719" class="">Bass × -1</p></div><div style="display:contents" dir="ltr"><figure id="2d3e974a-316e-81bb-ae97-f8fd017afb7a"><div class="source"><a href="TimbreCLIP%20Connecting%20Timbre,%20Text%20and%20Images/Plucks-Like-Piano_Bass__-1.wav">https://s3-us-west-2.amazonaws.com/secure.notion-static.com/56c3e92f-1556-4b57-bf1c-3c0803788c4a/Plucks-Like-Piano_Bass__-1.wav</a></div></figure></div><div style="display:contents" dir="auto"><p id="2d3e974a-316e-8145-bc26-e4d68ac5860c" class="">Bright - Bass</p></div><div style="display:contents" dir="ltr"><figure id="2d3e974a-316e-81a1-bd95-de1affb365cb"><div class="source"><a href="TimbreCLIP%20Connecting%20Timbre,%20Text%20and%20Images/Plucks-Like-Piano_Bright_-_Bass.wav">https://s3-us-west-2.amazonaws.com/secure.notion-static.com/5c1850b3-6d50-42c4-8d98-7ad0704fadad/Plucks-Like-Piano_Bright_-_Bass.wav</a></div></figure></div><div style="display:contents" dir="auto"><p id="2d3e974a-316e-810d-832d-f1dc7ead5181" class="">
+</p></div></div></details></div><div style="display:contents" dir="auto"><details open=""><summary style="font-weight:600;font-size:1.875em;line-height:1.3;margin:0">II) Timbre to image generation</summary><div class="indented"><div style="display:contents" dir="auto"><h2 id="2d3e974a-316e-8178-8e12-e1c20090de79" class="">A) Timbre Visualisation</h2></div><div style="display:contents" dir="auto"><p id="2d3e974a-316e-81a5-bffa-cf5fa693623a" class=""><strong>Template: </strong><em>&quot;A 3D render of a &lt;keyword&gt;, trending pinterest aesthetic”</em></p></div><div style="display:contents" dir="auto"><p id="2d3e974a-316e-81cb-88b1-df8bde13c3a9" class=""><strong>Keywords</strong>: <em>bass guitar, acoustic guitar, piano keyboard, flute, pipe organ, reed instrument, violin,cello, violin, cello, viola, saxophone, woodwind, trumpet, accordion, trombone, tuba, clarinet, pipe organ, clavinet, mallets, marimba, kalimba, xylophone, bell, electric guitar, human.</em></p></div><div style="display:contents" dir="auto"><p id="2d3e974a-316e-811e-adad-d91f35448816" class="">All sounds are from the <a href="https://magenta.tensorflow.org/datasets/nsynth">NSynth dataset</a>.</p></div><div style="display:contents" dir="auto"><h3 id="2d3e974a-316e-81c3-a8d4-c5f2ca1e95dc" class="">Bass</h3></div><div style="display:contents" dir="auto"><div id="2d3e974a-316e-8161-a68c-fd023659a644" class="column-list"><div style="display:contents" dir="auto"><div id="2d3e974a-316e-81bc-863c-ed169c750144" style="width:33.333333333333336%" class="column"><div style="display:contents" dir="ltr"><figure id="2d3e974a-316e-8196-8060-e2f78fb3d654" class="image"><a href="TimbreCLIP%20Connecting%20Timbre,%20Text%20and%20Images/bass_electronic_018-044-075.png"><img style="width:192px" src="TimbreCLIP%20Connecting%20Timbre,%20Text%20and%20Images/bass_electronic_018-044-075.png"/></a></figure></div><div style="display:contents" dir="ltr"><figure id="2d3e974a-316e-81f0-b0d1-ea2ba443922c"><div class="source"><a href="TimbreCLIP%20Connecting%20Timbre,%20Text%20and%20Images/bass_electronic_018-044-075.wav">https://s3-us-west-2.amazonaws.com/secure.notion-static.com/176f0f49-e017-4371-8260-d89385946cb5/bass_electronic_018-044-075.wav</a></div></figure></div></div></div><div style="display:contents" dir="auto"><div id="2d3e974a-316e-81e2-bd29-c2a0cbc78607" style="width:33.333333333333336%" class="column"><div style="display:contents" dir="ltr"><figure id="2d3e974a-316e-8130-a0b7-cb6d60786c79" class="image"><a href="TimbreCLIP%20Connecting%20Timbre,%20Text%20and%20Images/bass_electronic_018-058-100.png"><img style="width:192px" src="TimbreCLIP%20Connecting%20Timbre,%20Text%20and%20Images/bass_electronic_018-058-100.png"/></a></figure></div><div style="display:contents" dir="ltr"><figure id="2d3e974a-316e-8127-915a-dc9358ab25ac"><div class="source"><a href="TimbreCLIP%20Connecting%20Timbre,%20Text%20and%20Images/bass_electronic_018-058-100.wav">https://s3-us-west-2.amazonaws.com/secure.notion-static.com/dcb74aad-f869-4faf-b41b-4041b108ab60/bass_electronic_018-058-100.wav</a></div></figure></div></div></div><div style="display:contents" dir="auto"><div id="2d3e974a-316e-81fc-8d83-c63d476bb0c1" style="width:33.33333333333333%" class="column"><div style="display:contents" dir="ltr"><figure id="2d3e974a-316e-8186-a3c4-e2c8b282425f" class="image"><a href="TimbreCLIP%20Connecting%20Timbre,%20Text%20and%20Images/bass_electronic_027-028-050.png"><img style="width:192px" src="TimbreCLIP%20Connecting%20Timbre,%20Text%20and%20Images/bass_electronic_027-028-050.png"/></a></figure></div><div style="display:contents" dir="ltr"><figure id="2d3e974a-316e-810a-831c-f5192049add1"><div class="source"><a href="TimbreCLIP%20Connecting%20Timbre,%20Text%20and%20Images/bass_electronic_027-028-050.wav">https://s3-us-west-2.amazonaws.com/secure.notion-static.com/fe8de771-3365-44cd-b871-6d752d01ab24/bass_electronic_027-028-050.wav</a></div></figure></div></div></div></div></div><div style="display:contents" dir="auto"><h3 id="2d3e974a-316e-81a4-82d7-fd339d720aea" class="">Brass</h3></div><div style="display:contents" dir="auto"><div id="2d3e974a-316e-81a2-87c8-e6f7607d9a4a" class="column-list"><div style="display:contents" dir="auto"><div id="2d3e974a-316e-811c-9af3-ffdb7b64eba8" style="width:33.333333333333336%" class="column"><div style="display:contents" dir="ltr"><figure id="2d3e974a-316e-81a5-9124-d9a7095015ae" class="image"><a href="TimbreCLIP%20Connecting%20Timbre,%20Text%20and%20Images/brass_acoustic_006-044-025.png"><img style="width:192px" src="TimbreCLIP%20Connecting%20Timbre,%20Text%20and%20Images/brass_acoustic_006-044-025.png"/></a></figure></div><div style="display:contents" dir="ltr"><figure id="2d3e974a-316e-81ae-866b-cb0f50a58f80"><div class="source"><a href="TimbreCLIP%20Connecting%20Timbre,%20Text%20and%20Images/brass_acoustic_006-044-025.wav">https://s3-us-west-2.amazonaws.com/secure.notion-static.com/2d7cdce5-173b-43a2-a5f9-01386e701854/brass_acoustic_006-044-025.wav</a></div></figure></div></div></div><div style="display:contents" dir="auto"><div id="2d3e974a-316e-81be-b38d-ca9bcb1cf6d4" style="width:33.333333333333336%" class="column"><div style="display:contents" dir="ltr"><figure id="2d3e974a-316e-8133-b369-ee191525698c" class="image"><a href="TimbreCLIP%20Connecting%20Timbre,%20Text%20and%20Images/brass_acoustic_006-046-025.png"><img style="width:192px" src="TimbreCLIP%20Connecting%20Timbre,%20Text%20and%20Images/brass_acoustic_006-046-025.png"/></a></figure></div><div style="display:contents" dir="ltr"><figure id="2d3e974a-316e-8138-bc5a-ed77ee28d80c"><div class="source"><a href="TimbreCLIP%20Connecting%20Timbre,%20Text%20and%20Images/brass_acoustic_006-046-025.wav">https://s3-us-west-2.amazonaws.com/secure.notion-static.com/36b7375d-c7ca-47de-9f78-b5eecbdae85c/brass_acoustic_006-046-025.wav</a></div></figure></div></div></div><div style="display:contents" dir="auto"><div id="2d3e974a-316e-815f-b2c9-ec98cde25139" style="width:33.33333333333333%" class="column"><div style="display:contents" dir="ltr"><figure id="2d3e974a-316e-813d-b25a-ca4fbc8ca9e7" class="image"><a href="TimbreCLIP%20Connecting%20Timbre,%20Text%20and%20Images/brass_acoustic_006-070-127.png"><img style="width:192px" src="TimbreCLIP%20Connecting%20Timbre,%20Text%20and%20Images/brass_acoustic_006-070-127.png"/></a></figure></div><div style="display:contents" dir="ltr"><figure id="2d3e974a-316e-8131-a8ae-f903c4d42922"><div class="source"><a href="TimbreCLIP%20Connecting%20Timbre,%20Text%20and%20Images/brass_acoustic_006-070-127.wav">https://s3-us-west-2.amazonaws.com/secure.notion-static.com/6c814db0-4819-4bb4-94b5-3f876c65c667/brass_acoustic_006-070-127.wav</a></div></figure></div></div></div></div></div><div style="display:contents" dir="auto"><h3 id="2d3e974a-316e-81ee-ae39-d93838933ef4" class="">Flute</h3></div><div style="display:contents" dir="auto"><div id="2d3e974a-316e-81bd-b8a7-f867cc6bd36c" class="column-list"><div style="display:contents" dir="auto"><div id="2d3e974a-316e-8124-8a6d-cb9efc2e22fd" style="width:33.333333333333336%" class="column"><div style="display:contents" dir="ltr"><figure id="2d3e974a-316e-8124-bdd1-e29f931b6dcb" class="image"><a href="TimbreCLIP%20Connecting%20Timbre,%20Text%20and%20Images/flute_acoustic_002-079-100.png"><img style="width:192px" src="TimbreCLIP%20Connecting%20Timbre,%20Text%20and%20Images/flute_acoustic_002-079-100.png"/></a></figure></div><div style="display:contents" dir="ltr"><figure id="2d3e974a-316e-8117-964a-ff4caa06b93c"><div class="source"><a href="TimbreCLIP%20Connecting%20Timbre,%20Text%20and%20Images/flute_acoustic_002-079-100.wav">https://s3-us-west-2.amazonaws.com/secure.notion-static.com/69de1385-df4c-4b36-a983-0f4b855df9d3/flute_acoustic_002-079-100.wav</a></div></figure></div></div></div><div style="display:contents" dir="auto"><div id="2d3e974a-316e-811b-8707-cc44be9c7a54" style="width:33.333333333333336%" class="column"><div style="display:contents" dir="ltr"><figure id="2d3e974a-316e-8164-8db0-f6de672dc3ce" class="image"><a href="TimbreCLIP%20Connecting%20Timbre,%20Text%20and%20Images/flute_acoustic_002-098-025.png"><img style="width:192px" src="TimbreCLIP%20Connecting%20Timbre,%20Text%20and%20Images/flute_acoustic_002-098-025.png"/></a></figure></div><div style="display:contents" dir="ltr"><figure id="2d3e974a-316e-81c5-82a5-f9d8ded70974"><div class="source"><a href="TimbreCLIP%20Connecting%20Timbre,%20Text%20and%20Images/flute_acoustic_002-098-025.wav">https://s3-us-west-2.amazonaws.com/secure.notion-static.com/1a3340a7-4df3-4e47-a31c-20c689e56f2d/flute_acoustic_002-098-025.wav</a></div></figure></div></div></div><div style="display:contents" dir="auto"><div id="2d3e974a-316e-81ae-b294-e6ae8e37fb78" style="width:33.33333333333333%" class="column"><div style="display:contents" dir="ltr"><figure id="2d3e974a-316e-8155-85b1-ddef8e2e5e0c" class="image"><a href="TimbreCLIP%20Connecting%20Timbre,%20Text%20and%20Images/flute_synthetic_000-045-127.png"><img style="width:192px" src="TimbreCLIP%20Connecting%20Timbre,%20Text%20and%20Images/flute_synthetic_000-045-127.png"/></a></figure></div><div style="display:contents" dir="ltr"><figure id="2d3e974a-316e-819a-bfeb-c24e7c910521"><div class="source"><a href="TimbreCLIP%20Connecting%20Timbre,%20Text%20and%20Images/flute_synthetic_000-045-127.wav">https://s3-us-west-2.amazonaws.com/secure.notion-static.com/db63a09d-34ca-4da9-9172-0f1900b4643c/flute_synthetic_000-045-127.wav</a></div></figure></div></div></div></div></div><div style="display:contents" dir="auto"><h3 id="2d3e974a-316e-818f-a894-f47f5055fbc9" class="">Guitar</h3></div><div style="display:contents" dir="auto"><div id="2d3e974a-316e-8119-96d1-e10b4e7723e3" class="column-list"><div style="display:contents" dir="auto"><div id="2d3e974a-316e-816b-828a-cad417920c36" style="width:33.333333333333336%" class="column"><div style="display:contents" dir="ltr"><figure id="2d3e974a-316e-8140-9f23-e1c8eb37a421" class="image"><a href="TimbreCLIP%20Connecting%20Timbre,%20Text%20and%20Images/guitar_acoustic_010-068-075.png"><img style="width:192px" src="TimbreCLIP%20Connecting%20Timbre,%20Text%20and%20Images/guitar_acoustic_010-068-075.png"/></a></figure></div><div style="display:contents" dir="ltr"><figure id="2d3e974a-316e-815f-9a21-de53eb4e8521"><div class="source"><a href="TimbreCLIP%20Connecting%20Timbre,%20Text%20and%20Images/guitar_acoustic_010-068-075.wav">https://s3-us-west-2.amazonaws.com/secure.notion-static.com/bd1ed7f6-218e-405c-8d9b-12e07ce8939f/guitar_acoustic_010-068-075.wav</a></div></figure></div></div></div><div style="display:contents" dir="auto"><div id="2d3e974a-316e-81d9-bd7c-f3777b478c64" style="width:33.333333333333336%" class="column"><div style="display:contents" dir="ltr"><figure id="2d3e974a-316e-81b6-828f-ea2f39a0e345" class="image"><a href="TimbreCLIP%20Connecting%20Timbre,%20Text%20and%20Images/guitar_acoustic_014-021-025.png"><img style="width:192px" src="TimbreCLIP%20Connecting%20Timbre,%20Text%20and%20Images/guitar_acoustic_014-021-025.png"/></a></figure></div><div style="display:contents" dir="ltr"><figure id="2d3e974a-316e-8161-84e2-f2294b5929de"><div class="source"><a href="TimbreCLIP%20Connecting%20Timbre,%20Text%20and%20Images/guitar_acoustic_014-021-025.wav">https://s3-us-west-2.amazonaws.com/secure.notion-static.com/706f0d2d-c2be-4f6b-b686-1ba1c3d905d8/guitar_acoustic_014-021-025.wav</a></div></figure></div></div></div><div style="display:contents" dir="auto"><div id="2d3e974a-316e-81d6-9b5d-c3493467afc0" style="width:33.33333333333333%" class="column"><div style="display:contents" dir="ltr"><figure id="2d3e974a-316e-81e1-97c3-d28cf0705516" class="image"><a href="TimbreCLIP%20Connecting%20Timbre,%20Text%20and%20Images/guitar_acoustic_014-085-050.png"><img style="width:192px" src="TimbreCLIP%20Connecting%20Timbre,%20Text%20and%20Images/guitar_acoustic_014-085-050.png"/></a></figure></div><div style="display:contents" dir="ltr"><figure id="2d3e974a-316e-81a4-ad9b-daaaf02a9547"><div class="source"><a href="TimbreCLIP%20Connecting%20Timbre,%20Text%20and%20Images/guitar_acoustic_014-085-050.wav">https://s3-us-west-2.amazonaws.com/secure.notion-static.com/68391108-a5d4-4aa9-9db6-f89253e21463/guitar_acoustic_014-085-050.wav</a></div></figure></div></div></div></div></div><div style="display:contents" dir="auto"><h3 id="2d3e974a-316e-8160-a900-da3e868e9dc7" class="">Keyboard</h3></div><div style="display:contents" dir="auto"><div id="2d3e974a-316e-81b4-9907-f36bbf9dad19" class="column-list"><div style="display:contents" dir="auto"><div id="2d3e974a-316e-81be-96c1-c53b98435127" style="width:33.33333333333333%" class="column"><div style="display:contents" dir="ltr"><figure id="2d3e974a-316e-811c-8d37-c1e5f601de40" class="image"><a href="TimbreCLIP%20Connecting%20Timbre,%20Text%20and%20Images/keyboard_acoustic_004-083-050.png"><img style="width:192px" src="TimbreCLIP%20Connecting%20Timbre,%20Text%20and%20Images/keyboard_acoustic_004-083-050.png"/></a></figure></div><div style="display:contents" dir="ltr"><figure id="2d3e974a-316e-81e7-82c7-dc36451d6e0a"><div class="source"><a href="TimbreCLIP%20Connecting%20Timbre,%20Text%20and%20Images/keyboard_acoustic_004-083-050.wav">https://s3-us-west-2.amazonaws.com/secure.notion-static.com/8e1d0292-cb35-442f-b029-45aaab0c0596/keyboard_acoustic_004-083-050.wav</a></div></figure></div></div></div><div style="display:contents" dir="auto"><div id="2d3e974a-316e-8184-8c6c-c7282cd68496" style="width:33.33333333333333%" class="column"><div style="display:contents" dir="ltr"><figure id="2d3e974a-316e-81d3-bbd5-cf5fc3c0cbf0" class="image"><a href="TimbreCLIP%20Connecting%20Timbre,%20Text%20and%20Images/keyboard_electronic_001-040-075.png"><img style="width:192px" src="TimbreCLIP%20Connecting%20Timbre,%20Text%20and%20Images/keyboard_electronic_001-040-075.png"/></a></figure></div><div style="display:contents" dir="ltr"><figure id="2d3e974a-316e-812c-9442-e7e60a9b1964"><div class="source"><a href="TimbreCLIP%20Connecting%20Timbre,%20Text%20and%20Images/keyboard_electronic_001-040-075.wav">https://s3-us-west-2.amazonaws.com/secure.notion-static.com/1e0f0eac-2783-4ee7-9ef7-8f1bce07ad63/keyboard_electronic_001-040-075.wav</a></div></figure></div></div></div><div style="display:contents" dir="auto"><div id="2d3e974a-316e-81b3-8dbb-ca2512755f9c" style="width:33.33333333333333%" class="column"><div style="display:contents" dir="ltr"><figure id="2d3e974a-316e-817b-94da-f6feb3db957b" class="image"><a href="TimbreCLIP%20Connecting%20Timbre,%20Text%20and%20Images/keyboard_electronic_001-107-100.png"><img style="width:192px" src="TimbreCLIP%20Connecting%20Timbre,%20Text%20and%20Images/keyboard_electronic_001-107-100.png"/></a></figure></div><div style="display:contents" dir="ltr"><figure id="2d3e974a-316e-8156-b05c-e3dfe70a26ff"><div class="source"><a href="TimbreCLIP%20Connecting%20Timbre,%20Text%20and%20Images/keyboard_electronic_001-107-100.wav">https://s3-us-west-2.amazonaws.com/secure.notion-static.com/8de829cd-7904-493b-b9a6-8722cc5414b6/keyboard_electronic_001-107-100.wav</a></div></figure></div></div></div></div></div><div style="display:contents" dir="auto"><h3 id="2d3e974a-316e-8118-be8b-ecb087d5a55a" class="">Mallet</h3></div><div style="display:contents" dir="auto"><div id="2d3e974a-316e-81f9-98cf-c9872ee88e47" class="column-list"><div style="display:contents" dir="auto"><div id="2d3e974a-316e-81f4-a903-d545285c8fcc" style="width:33.333333333333336%" class="column"><div style="display:contents" dir="ltr"><figure id="2d3e974a-316e-8174-bf72-d37890480220" class="image"><a href="TimbreCLIP%20Connecting%20Timbre,%20Text%20and%20Images/mallet_acoustic_047-107-025.png"><img style="width:192px" src="TimbreCLIP%20Connecting%20Timbre,%20Text%20and%20Images/mallet_acoustic_047-107-025.png"/></a></figure></div><div style="display:contents" dir="ltr"><figure id="2d3e974a-316e-81db-b1cd-f95294e8cb8a"><div class="source"><a href="TimbreCLIP%20Connecting%20Timbre,%20Text%20and%20Images/mallet_acoustic_047-107-025.wav">https://s3-us-west-2.amazonaws.com/secure.notion-static.com/996df55d-6eb6-42b4-822c-e82302ab8add/mallet_acoustic_047-107-025.wav</a></div></figure></div></div></div><div style="display:contents" dir="auto"><div id="2d3e974a-316e-8153-bc54-c4a2f625cef7" style="width:33.333333333333336%" class="column"><div style="display:contents" dir="ltr"><figure id="2d3e974a-316e-810f-98f1-cd01f2f8cefd" class="image"><a href="TimbreCLIP%20Connecting%20Timbre,%20Text%20and%20Images/mallet_acoustic_056-045-127.png"><img style="width:192px" src="TimbreCLIP%20Connecting%20Timbre,%20Text%20and%20Images/mallet_acoustic_056-045-127.png"/></a></figure></div><div style="display:contents" dir="ltr"><figure id="2d3e974a-316e-81ea-a4de-ccc2da44971f"><div class="source"><a href="TimbreCLIP%20Connecting%20Timbre,%20Text%20and%20Images/mallet_acoustic_056-045-127.wav">https://s3-us-west-2.amazonaws.com/secure.notion-static.com/8cf8ddc9-5f5a-498e-b4f9-2e8f8632091a/mallet_acoustic_056-045-127.wav</a></div></figure></div></div></div><div style="display:contents" dir="auto"><div id="2d3e974a-316e-81a1-9d1f-ec828a68e21e" style="width:33.33333333333333%" class="column"><div style="display:contents" dir="ltr"><figure id="2d3e974a-316e-81a5-8fca-f72e9d446688" class="image"><a href="TimbreCLIP%20Connecting%20Timbre,%20Text%20and%20Images/mallet_acoustic_062-105-075.png"><img style="width:192px" src="TimbreCLIP%20Connecting%20Timbre,%20Text%20and%20Images/mallet_acoustic_062-105-075.png"/></a></figure></div><div style="display:contents" dir="ltr"><figure id="2d3e974a-316e-81f4-9500-e647816140cf"><div class="source"><a href="TimbreCLIP%20Connecting%20Timbre,%20Text%20and%20Images/mallet_acoustic_062-105-075.wav">https://s3-us-west-2.amazonaws.com/secure.notion-static.com/1ec8cda7-d38c-4e05-b421-8b7393623e1d/mallet_acoustic_062-105-075.wav</a></div></figure></div></div></div></div></div><div style="display:contents" dir="auto"><h3 id="2d3e974a-316e-8193-8b6d-f8cf3479bd12" class="">Organ</h3></div><div style="display:contents" dir="auto"><div id="2d3e974a-316e-8152-b5e7-f0cb97d4ce0a" class="column-list"><div style="display:contents" dir="auto"><div id="2d3e974a-316e-8158-b073-e5611c9836ca" style="width:33.333333333333336%" class="column"><div style="display:contents" dir="ltr"><figure id="2d3e974a-316e-8167-825c-d8bf2c1aa088" class="image"><a href="TimbreCLIP%20Connecting%20Timbre,%20Text%20and%20Images/organ_electronic_001-090-025.png"><img style="width:192px" src="TimbreCLIP%20Connecting%20Timbre,%20Text%20and%20Images/organ_electronic_001-090-025.png"/></a></figure></div><div style="display:contents" dir="ltr"><figure id="2d3e974a-316e-81eb-a507-e2f5d4e8289c"><div class="source"><a href="TimbreCLIP%20Connecting%20Timbre,%20Text%20and%20Images/organ_electronic_001-090-025.wav">https://s3-us-west-2.amazonaws.com/secure.notion-static.com/7cb132fe-1eda-4123-972c-445c9a6b9961/organ_electronic_001-090-025.wav</a></div></figure></div></div></div><div style="display:contents" dir="auto"><div id="2d3e974a-316e-8162-a68d-cc80c408077c" style="width:33.333333333333336%" class="column"><div style="display:contents" dir="ltr"><figure id="2d3e974a-316e-814a-bbc0-c6a17a9f2781" class="image"><a href="TimbreCLIP%20Connecting%20Timbre,%20Text%20and%20Images/organ_electronic_007-010-127.png"><img style="width:192px" src="TimbreCLIP%20Connecting%20Timbre,%20Text%20and%20Images/organ_electronic_007-010-127.png"/></a></figure></div><div style="display:contents" dir="ltr"><figure id="2d3e974a-316e-8154-ac7d-efe437665a28"><div class="source"><a href="TimbreCLIP%20Connecting%20Timbre,%20Text%20and%20Images/organ_electronic_007-010-127.wav">https://s3-us-west-2.amazonaws.com/secure.notion-static.com/a45f3123-0f49-4f21-bcf1-579ea8f28499/organ_electronic_007-010-127.wav</a></div></figure></div></div></div><div style="display:contents" dir="auto"><div id="2d3e974a-316e-818d-9224-f74d10122c79" style="width:33.33333333333333%" class="column"><div style="display:contents" dir="ltr"><figure id="2d3e974a-316e-81f1-a2cd-c0eff5282a9e" class="image"><a href="TimbreCLIP%20Connecting%20Timbre,%20Text%20and%20Images/organ_electronic_028-087-050.png"><img style="width:192px" src="TimbreCLIP%20Connecting%20Timbre,%20Text%20and%20Images/organ_electronic_028-087-050.png"/></a></figure></div><div style="display:contents" dir="ltr"><figure id="2d3e974a-316e-8117-b343-c51fe50e1c58"><div class="source"><a href="TimbreCLIP%20Connecting%20Timbre,%20Text%20and%20Images/organ_electronic_028-087-050.wav">https://s3-us-west-2.amazonaws.com/secure.notion-static.com/ed694934-5b88-4096-a18d-31e0437d1b1e/organ_electronic_028-087-050.wav</a></div></figure></div></div></div></div></div><div style="display:contents" dir="auto"><h3 id="2d3e974a-316e-81ce-ba2b-f8ff1b53df9f" class="">Reed</h3></div><div style="display:contents" dir="auto"><div id="2d3e974a-316e-8184-bc0e-d82f9ac5691c" class="column-list"><div style="display:contents" dir="auto"><div id="2d3e974a-316e-811c-b6c8-e51888a19cf6" style="width:33.333333333333336%" class="column"><div style="display:contents" dir="ltr"><figure id="2d3e974a-316e-81c8-89c8-c718d3ebf81f" class="image"><a href="TimbreCLIP%20Connecting%20Timbre,%20Text%20and%20Images/reed_acoustic_011-062-127.png"><img style="width:192px" src="TimbreCLIP%20Connecting%20Timbre,%20Text%20and%20Images/reed_acoustic_011-062-127.png"/></a></figure></div><div style="display:contents" dir="ltr"><figure id="2d3e974a-316e-8167-a026-f9327a5320dc"><div class="source"><a href="TimbreCLIP%20Connecting%20Timbre,%20Text%20and%20Images/reed_acoustic_011-062-127.wav">https://s3-us-west-2.amazonaws.com/secure.notion-static.com/c79e6a17-a44f-47a2-b17f-c8491a6cd2be/reed_acoustic_011-062-127.wav</a></div></figure></div></div></div><div style="display:contents" dir="auto"><div id="2d3e974a-316e-8137-b290-dafea56876ef" style="width:33.333333333333336%" class="column"><div style="display:contents" dir="ltr"><figure id="2d3e974a-316e-8178-80e1-d80228043657" class="image"><a href="TimbreCLIP%20Connecting%20Timbre,%20Text%20and%20Images/reed_acoustic_018-062-050.png"><img style="width:192px" src="TimbreCLIP%20Connecting%20Timbre,%20Text%20and%20Images/reed_acoustic_018-062-050.png"/></a></figure></div><div style="display:contents" dir="ltr"><figure id="2d3e974a-316e-8126-a3c8-de211430416e"><div class="source"><a href="TimbreCLIP%20Connecting%20Timbre,%20Text%20and%20Images/reed_acoustic_018-062-050.wav">https://s3-us-west-2.amazonaws.com/secure.notion-static.com/d8175353-37e0-4d46-ba43-f636c34875a1/reed_acoustic_018-062-050.wav</a></div></figure></div></div></div><div style="display:contents" dir="auto"><div id="2d3e974a-316e-81f6-8771-cddfede40a16" style="width:33.33333333333333%" class="column"><div style="display:contents" dir="ltr"><figure id="2d3e974a-316e-812a-be2b-f86a0ad390db" class="image"><a href="TimbreCLIP%20Connecting%20Timbre,%20Text%20and%20Images/reed_acoustic_023-079-100.png"><img style="width:192px" src="TimbreCLIP%20Connecting%20Timbre,%20Text%20and%20Images/reed_acoustic_023-079-100.png"/></a></figure></div><div style="display:contents" dir="ltr"><figure id="2d3e974a-316e-812d-8ff2-db4627e598b9"><div class="source"><a href="TimbreCLIP%20Connecting%20Timbre,%20Text%20and%20Images/reed_acoustic_023-079-100.wav">https://s3-us-west-2.amazonaws.com/secure.notion-static.com/9ce73076-422a-41b2-9141-8bc6e1a4348a/reed_acoustic_023-079-100.wav</a></div></figure></div></div></div></div></div><div style="display:contents" dir="auto"><h3 id="2d3e974a-316e-81b0-b430-f62493429b1d" class="">String</h3></div><div style="display:contents" dir="auto"><div id="2d3e974a-316e-81cc-97f7-c71984640692" class="column-list"><div style="display:contents" dir="auto"><div id="2d3e974a-316e-8140-87d1-f80b64164b13" style="width:33.333333333333336%" class="column"><div style="display:contents" dir="ltr"><figure id="2d3e974a-316e-814e-b326-fe213ae4916f" class="image"><a href="TimbreCLIP%20Connecting%20Timbre,%20Text%20and%20Images/string_acoustic_012-026-025.png"><img style="width:192px" src="TimbreCLIP%20Connecting%20Timbre,%20Text%20and%20Images/string_acoustic_012-026-025.png"/></a></figure></div><div style="display:contents" dir="ltr"><figure id="2d3e974a-316e-814b-8f17-edc2ebc86b7c"><div class="source"><a href="TimbreCLIP%20Connecting%20Timbre,%20Text%20and%20Images/string_acoustic_012-026-025.wav">https://s3-us-west-2.amazonaws.com/secure.notion-static.com/210cb523-6a68-43d8-b9b5-ca64f505e016/string_acoustic_012-026-025.wav</a></div></figure></div></div></div><div style="display:contents" dir="auto"><div id="2d3e974a-316e-815b-9bb8-c346dee0cebb" style="width:33.333333333333336%" class="column"><div style="display:contents" dir="ltr"><figure id="2d3e974a-316e-8166-a7ff-d7de51dc8d49" class="image"><a href="TimbreCLIP%20Connecting%20Timbre,%20Text%20and%20Images/string_acoustic_014-054-100.png"><img style="width:192px" src="TimbreCLIP%20Connecting%20Timbre,%20Text%20and%20Images/string_acoustic_014-054-100.png"/></a></figure></div><div style="display:contents" dir="ltr"><figure id="2d3e974a-316e-812f-857e-cca541ff2183"><div class="source"><a href="TimbreCLIP%20Connecting%20Timbre,%20Text%20and%20Images/string_acoustic_014-054-100.wav">https://s3-us-west-2.amazonaws.com/secure.notion-static.com/f03f0a52-ca65-4cef-91db-426e0269b3c5/string_acoustic_014-054-100.wav</a></div></figure></div></div></div><div style="display:contents" dir="auto"><div id="2d3e974a-316e-816e-9243-fb919c989450" style="width:33.33333333333333%" class="column"><div style="display:contents" dir="ltr"><figure id="2d3e974a-316e-8194-9414-f4bd277caa4e" class="image"><a href="TimbreCLIP%20Connecting%20Timbre,%20Text%20and%20Images/string_acoustic_057-064-025.png"><img style="width:192px" src="TimbreCLIP%20Connecting%20Timbre,%20Text%20and%20Images/string_acoustic_057-064-025.png"/></a></figure></div><div style="display:contents" dir="ltr"><figure id="2d3e974a-316e-81a3-a571-ed01c26b933c"><div class="source"><a href="TimbreCLIP%20Connecting%20Timbre,%20Text%20and%20Images/string_acoustic_057-064-025.wav">https://s3-us-west-2.amazonaws.com/secure.notion-static.com/7ccbd90c-6cd0-4237-9c7c-2d82bdeeed5c/string_acoustic_057-064-025.wav</a></div></figure></div></div></div></div></div><div style="display:contents" dir="auto"><h3 id="2d3e974a-316e-818f-b59d-c729ea95bff8" class="">Vocal (only 2 instruments)</h3></div><div style="display:contents" dir="auto"><div id="2d3e974a-316e-8160-96d1-f69992e9d22e" class="column-list"><div style="display:contents" dir="auto"><div id="2d3e974a-316e-8110-b3b0-c53d1c40469d" style="width:50%" class="column"><div style="display:contents" dir="ltr"><figure id="2d3e974a-316e-8184-839c-e1669bb9b0c7" class="image"><a href="TimbreCLIP%20Connecting%20Timbre,%20Text%20and%20Images/vocal_acoustic_000-054-100.png"><img style="width:192px" src="TimbreCLIP%20Connecting%20Timbre,%20Text%20and%20Images/vocal_acoustic_000-054-100.png"/></a></figure></div><div style="display:contents" dir="ltr"><figure id="2d3e974a-316e-81d3-ba81-e21970f20d43"><div class="source"><a href="TimbreCLIP%20Connecting%20Timbre,%20Text%20and%20Images/vocal_acoustic_000-054-100.wav">https://s3-us-west-2.amazonaws.com/secure.notion-static.com/7d726a69-0a37-4bdb-8742-efe65b9cf306/vocal_acoustic_000-054-100.wav</a></div></figure></div></div></div><div style="display:contents" dir="auto"><div id="2d3e974a-316e-819c-a1de-d77eda2095fc" style="width:50%" class="column"><div style="display:contents" dir="ltr"><figure id="2d3e974a-316e-8184-8d3a-c0d6d9c8b837" class="image"><a href="TimbreCLIP%20Connecting%20Timbre,%20Text%20and%20Images/vocal_synthetic_003-076-075.png"><img style="width:192px" src="TimbreCLIP%20Connecting%20Timbre,%20Text%20and%20Images/vocal_synthetic_003-076-075.png"/></a></figure></div><div style="display:contents" dir="ltr"><figure id="2d3e974a-316e-81da-973e-c49e305c6c48"><div class="source"><a href="TimbreCLIP%20Connecting%20Timbre,%20Text%20and%20Images/vocal_synthetic_003-076-075.wav">https://s3-us-west-2.amazonaws.com/secure.notion-static.com/b916bbde-52e0-49a9-a32b-c444691acbf8/vocal_synthetic_003-076-075.wav</a></div></figure></div></div></div></div></div><div style="display:contents" dir="auto"><p id="2d3e974a-316e-810f-9635-ef1c0dbf6408" class="">
+</p></div><div style="display:contents" dir="auto"><h2 id="2d3e974a-316e-8128-8696-e69bb099c49c" class="">B) Audio effect visualisation</h2></div><div style="display:contents" dir="auto"><p id="2d3e974a-316e-81e3-9a19-c553e074c5ab" class=""><strong>Template: </strong><em>&quot;A 3D render of a &lt;keyword&gt; flower, trending pinterest aesthetic”</em></p></div><div style="display:contents" dir="auto"><p id="2d3e974a-316e-8176-8f94-d9b90a35eb7a" class=""><strong>Keywords</strong>: <em>soft, hard, rough, smooth, glowing, textured, noisy, organic, metallic, repeating, epic, distorted.</em></p></div><div style="display:contents" dir="auto"><h3 id="2d3e974a-316e-81d2-ae0b-c504366b7343" class="">Distortion</h3></div><div style="display:contents" dir="auto"><div id="2d3e974a-316e-81a4-b498-e6aa75ab0c67" class="column-list"><div style="display:contents" dir="auto"><div id="2d3e974a-316e-81c8-91f7-fc746aee1a59" style="width:100%" class="column"><div style="display:contents" dir="auto"><p id="2d3e974a-316e-81b1-9d7b-ebf050b84083" class="">Clean</p></div><div style="display:contents" dir="ltr"><figure id="2d3e974a-316e-8125-ad07-faed0997227f" class="image"><a href="TimbreCLIP%20Connecting%20Timbre,%20Text%20and%20Images/clean.png"><img style="width:240px" src="TimbreCLIP%20Connecting%20Timbre,%20Text%20and%20Images/clean.png"/></a></figure></div><div style="display:contents" dir="ltr"><figure id="2d3e974a-316e-81c7-8d8d-fc48ce01780e"><div class="source"><a href="TimbreCLIP%20Connecting%20Timbre,%20Text%20and%20Images/clean.wav">https://s3-us-west-2.amazonaws.com/secure.notion-static.com/5fcac1ef-2be9-4e14-8ded-5eca8843186c/clean.wav</a></div></figure></div></div></div><div style="display:contents" dir="auto"><div id="2d3e974a-316e-8138-9973-e243d655a154" style="width:100%" class="column"><div style="display:contents" dir="auto"><p id="2d3e974a-316e-81ea-9bfe-dd3bd5cb573b" class="">Thresh:0.9</p></div><div style="display:contents" dir="ltr"><figure id="2d3e974a-316e-8139-bbc2-df8c21af4f40" class="image"><a href="TimbreCLIP%20Connecting%20Timbre,%20Text%20and%20Images/clip_threshold_0.9.png"><img style="width:240px" src="TimbreCLIP%20Connecting%20Timbre,%20Text%20and%20Images/clip_threshold_0.9.png"/></a></figure></div><div style="display:contents" dir="ltr"><figure id="2d3e974a-316e-81ac-90b0-c2085b57b3df"><div class="source"><a href="TimbreCLIP%20Connecting%20Timbre,%20Text%20and%20Images/clip_threshold_0.9.wav">https://s3-us-west-2.amazonaws.com/secure.notion-static.com/801143fa-7c7c-49bb-80fe-3d9b67c157b8/clip_threshold_0.9.wav</a></div></figure></div></div></div><div style="display:contents" dir="auto"><div id="2d3e974a-316e-8191-8311-d84336c5b769" style="width:100%" class="column"><div style="display:contents" dir="auto"><p id="2d3e974a-316e-81a4-866c-c68a976cc1ad" class="">Thresh:0.8</p></div><div style="display:contents" dir="ltr"><figure id="2d3e974a-316e-81fb-aa86-d6155aaa21fe" class="image"><a href="TimbreCLIP%20Connecting%20Timbre,%20Text%20and%20Images/clip_threshold_0.8.png"><img style="width:240px" src="TimbreCLIP%20Connecting%20Timbre,%20Text%20and%20Images/clip_threshold_0.8.png"/></a></figure></div><div style="display:contents" dir="ltr"><figure id="2d3e974a-316e-8116-8f6d-f44b70692554"><div class="source"><a href="TimbreCLIP%20Connecting%20Timbre,%20Text%20and%20Images/clip_threshold_0.8.wav">https://s3-us-west-2.amazonaws.com/secure.notion-static.com/ddee2887-615b-49ea-a7d6-92d999ba3dac/clip_threshold_0.8.wav</a></div></figure></div></div></div><div style="display:contents" dir="auto"><div id="2d3e974a-316e-81ef-94f3-c86136859fd0" style="width:100%" class="column"><div style="display:contents" dir="auto"><p id="2d3e974a-316e-81f9-bccc-c7c7bf4d2615" class="">Thresh:0.7</p></div><div style="display:contents" dir="ltr"><figure id="2d3e974a-316e-8108-9c59-e8663ebc6105" class="image"><a href="TimbreCLIP%20Connecting%20Timbre,%20Text%20and%20Images/clip_threshold_0.7.png"><img style="width:240px" src="TimbreCLIP%20Connecting%20Timbre,%20Text%20and%20Images/clip_threshold_0.7.png"/></a></figure></div><div style="display:contents" dir="ltr"><figure id="2d3e974a-316e-8114-a927-e55e503aeee5"><div class="source"><a href="TimbreCLIP%20Connecting%20Timbre,%20Text%20and%20Images/clip_threshold_0.7.wav">https://s3-us-west-2.amazonaws.com/secure.notion-static.com/616c9e88-30a3-4ae5-9994-f399a6eb8bbe/clip_threshold_0.7.wav</a></div></figure></div></div></div><div style="display:contents" dir="auto"><div id="2d3e974a-316e-81bf-940f-da2c1bf90877" style="width:100%" class="column"><div style="display:contents" dir="auto"><p id="2d3e974a-316e-8174-94b8-e636afb15cd9" class="">Thresh:0.6</p></div><div style="display:contents" dir="ltr"><figure id="2d3e974a-316e-8122-bbd5-cd4116808839" class="image"><a href="TimbreCLIP%20Connecting%20Timbre,%20Text%20and%20Images/clip_threshold_0.6.png"><img style="width:240px" src="TimbreCLIP%20Connecting%20Timbre,%20Text%20and%20Images/clip_threshold_0.6.png"/></a></figure></div><div style="display:contents" dir="ltr"><figure id="2d3e974a-316e-815b-8444-e24f6d4a8dc5"><div class="source"><a href="TimbreCLIP%20Connecting%20Timbre,%20Text%20and%20Images/clip_threshold_0.6.wav">https://s3-us-west-2.amazonaws.com/secure.notion-static.com/34d453bd-d213-4a93-9294-bd1e0ee7ddf7/clip_threshold_0.6.wav</a></div></figure></div></div></div></div></div><div style="display:contents" dir="auto"><h3 id="2d3e974a-316e-8182-9ad6-f3ffe646e3c5" class="">Delay</h3></div><div style="display:contents" dir="auto"><div id="2d3e974a-316e-814f-946c-f71ec5a85408" class="column-list"><div style="display:contents" dir="auto"><div id="2d3e974a-316e-81f5-8fa4-d796bc866f5f" style="width:20%" class="column"><div style="display:contents" dir="auto"><p id="2d3e974a-316e-81bf-aea6-d07d4d1fdf8f" class="">Clean</p></div><div style="display:contents" dir="ltr"><figure id="2d3e974a-316e-8156-9961-c15d947e7ae8" class="image"><a href="TimbreCLIP%20Connecting%20Timbre,%20Text%20and%20Images/clean%201.png"><img style="width:144px" src="TimbreCLIP%20Connecting%20Timbre,%20Text%20and%20Images/clean%201.png"/></a></figure></div><div style="display:contents" dir="ltr"><figure id="2d3e974a-316e-81d6-b7da-cc4f845a1be3"><div class="source"><a href="TimbreCLIP%20Connecting%20Timbre,%20Text%20and%20Images/clean%201.wav">https://s3-us-west-2.amazonaws.com/secure.notion-static.com/bf41dfa8-f426-45fd-a671-91aa7707eb7e/clean.wav</a></div></figure></div></div></div><div style="display:contents" dir="auto"><div id="2d3e974a-316e-8113-b15e-c272c82dc496" style="width:20%" class="column"><div style="display:contents" dir="auto"><p id="2d3e974a-316e-818e-b671-c1323e736491" class="">Mix:0.2</p></div><div style="display:contents" dir="ltr"><figure id="2d3e974a-316e-81da-b572-c92b78090584" class="image"><a href="TimbreCLIP%20Connecting%20Timbre,%20Text%20and%20Images/delay_wet_mix_0.2.png"><img style="width:144px" src="TimbreCLIP%20Connecting%20Timbre,%20Text%20and%20Images/delay_wet_mix_0.2.png"/></a></figure></div><div style="display:contents" dir="ltr"><figure id="2d3e974a-316e-81f0-a61d-da8250bbf112"><div class="source"><a href="TimbreCLIP%20Connecting%20Timbre,%20Text%20and%20Images/delay_wet_mix_0.2.wav">https://s3-us-west-2.amazonaws.com/secure.notion-static.com/c40c580c-61ea-4a6d-b2b8-6529de2acf51/delay_wet_mix_0.2.wav</a></div></figure></div></div></div><div style="display:contents" dir="auto"><div id="2d3e974a-316e-813e-b52a-f642d832cbc6" style="width:20%" class="column"><div style="display:contents" dir="auto"><p id="2d3e974a-316e-8106-8809-e5b971eb69c5" class="">Mix:0.3</p></div><div style="display:contents" dir="ltr"><figure id="2d3e974a-316e-817c-a721-d6ab84248859" class="image"><a href="TimbreCLIP%20Connecting%20Timbre,%20Text%20and%20Images/delay_wet_mix_0.3.png"><img style="width:144px" src="TimbreCLIP%20Connecting%20Timbre,%20Text%20and%20Images/delay_wet_mix_0.3.png"/></a></figure></div><div style="display:contents" dir="ltr"><figure id="2d3e974a-316e-81af-bec4-e5f7c8ed0fe2"><div class="source"><a href="TimbreCLIP%20Connecting%20Timbre,%20Text%20and%20Images/delay_wet_mix_0.3.wav">https://s3-us-west-2.amazonaws.com/secure.notion-static.com/fbb82d10-a9bd-4aac-8413-fdc63019dc0e/delay_wet_mix_0.3.wav</a></div></figure></div></div></div><div style="display:contents" dir="auto"><div id="2d3e974a-316e-817f-8bd0-d107770a0378" style="width:20%" class="column"><div style="display:contents" dir="auto"><p id="2d3e974a-316e-818c-8e82-e966bd9abc7b" class="">Mix:0.4</p></div><div style="display:contents" dir="ltr"><figure id="2d3e974a-316e-81d9-a9ba-c8ffd370fc92" class="image"><a href="TimbreCLIP%20Connecting%20Timbre,%20Text%20and%20Images/delay_wet_mix_0.4.png"><img style="width:144px" src="TimbreCLIP%20Connecting%20Timbre,%20Text%20and%20Images/delay_wet_mix_0.4.png"/></a></figure></div><div style="display:contents" dir="ltr"><figure id="2d3e974a-316e-81e6-8a71-fa6dd92e92c7"><div class="source"><a href="TimbreCLIP%20Connecting%20Timbre,%20Text%20and%20Images/delay_wet_mix_0.4.wav">https://s3-us-west-2.amazonaws.com/secure.notion-static.com/44d826eb-808d-4786-bf1d-5fa44dd301be/delay_wet_mix_0.4.wav</a></div></figure></div></div></div><div style="display:contents" dir="auto"><div id="2d3e974a-316e-8129-8b4a-d9a319e791e2" style="width:20%" class="column"><div style="display:contents" dir="auto"><p id="2d3e974a-316e-8130-839c-c0eb26856736" class="">Mix:0.5</p></div><div style="display:contents" dir="ltr"><figure id="2d3e974a-316e-8112-a737-d69b3489a9d8" class="image"><a href="TimbreCLIP%20Connecting%20Timbre,%20Text%20and%20Images/delay_wet_mix_0.5.png"><img style="width:144px" src="TimbreCLIP%20Connecting%20Timbre,%20Text%20and%20Images/delay_wet_mix_0.5.png"/></a></figure></div><div style="display:contents" dir="ltr"><figure id="2d3e974a-316e-81c5-b950-ef6643618a74"><div class="source"><a href="TimbreCLIP%20Connecting%20Timbre,%20Text%20and%20Images/delay_wet_mix_0.5.wav">https://s3-us-west-2.amazonaws.com/secure.notion-static.com/a04d758c-9a2a-414a-b163-8c9c73ca73d0/delay_wet_mix_0.5.wav</a></div></figure></div></div></div></div></div><div style="display:contents" dir="auto"><h3 id="2d3e974a-316e-81ac-bc76-f2436472e558" class="">Chorus</h3></div><div style="display:contents" dir="auto"><div id="2d3e974a-316e-818c-89a8-dd9756a06e7b" class="column-list"><div style="display:contents" dir="auto"><div id="2d3e974a-316e-81f1-81d7-c63f673a6c1d" style="width:100%" class="column"><div style="display:contents" dir="auto"><p id="2d3e974a-316e-81bb-8d60-cc9d2637811e" class="">Clean</p></div><div style="display:contents" dir="ltr"><figure id="2d3e974a-316e-8126-b394-c3bc5f2c92ad" class="image"><a href="TimbreCLIP%20Connecting%20Timbre,%20Text%20and%20Images/clean%202.png"><img style="width:144px" src="TimbreCLIP%20Connecting%20Timbre,%20Text%20and%20Images/clean%202.png"/></a></figure></div><div style="display:contents" dir="ltr"><figure id="2d3e974a-316e-8189-9f3e-ee4b0e4aaf87"><div class="source"><a href="TimbreCLIP%20Connecting%20Timbre,%20Text%20and%20Images/clean%202.wav">https://s3-us-west-2.amazonaws.com/secure.notion-static.com/7de77f3e-f488-4cea-b808-e5e408b961fc/clean.wav</a></div></figure></div><div style="display:contents" dir="auto"><p id="2d3e974a-316e-81fe-9652-f4812a62b131" class="">
+</p></div></div></div><div style="display:contents" dir="auto"><div id="2d3e974a-316e-811a-a74f-ed4fb44caf8f" style="width:100%" class="column"><div style="display:contents" dir="auto"><p id="2d3e974a-316e-811b-b334-f850061b2454" class="">Mix:0.2</p></div><div style="display:contents" dir="ltr"><figure id="2d3e974a-316e-8144-a169-fa8356ac7871" class="image"><a href="TimbreCLIP%20Connecting%20Timbre,%20Text%20and%20Images/chorus_wet_mix_0.2.png"><img style="width:144px" src="TimbreCLIP%20Connecting%20Timbre,%20Text%20and%20Images/chorus_wet_mix_0.2.png"/></a></figure></div><div style="display:contents" dir="ltr"><figure id="2d3e974a-316e-81b3-9962-f39b8505a965"><div class="source"><a href="TimbreCLIP%20Connecting%20Timbre,%20Text%20and%20Images/chorus_wet_mix_0.2.wav">https://s3-us-west-2.amazonaws.com/secure.notion-static.com/2a86bf7d-acd9-489e-9948-81c1f1f89f59/chorus_wet_mix_0.2.wav</a></div></figure></div><div style="display:contents" dir="auto"><p id="2d3e974a-316e-811f-8706-e78c2210850d" class="">
+</p></div></div></div><div style="display:contents" dir="auto"><div id="2d3e974a-316e-81dc-8b98-e8383f4b7917" style="width:100%" class="column"><div style="display:contents" dir="auto"><p id="2d3e974a-316e-81f1-b273-f780cb082d4f" class="">Mix:0.3</p></div><div style="display:contents" dir="ltr"><figure id="2d3e974a-316e-816a-9b5c-d9d03cbd98dd" class="image"><a href="TimbreCLIP%20Connecting%20Timbre,%20Text%20and%20Images/chorus_wet_mix_0.3.png"><img style="width:144px" src="TimbreCLIP%20Connecting%20Timbre,%20Text%20and%20Images/chorus_wet_mix_0.3.png"/></a></figure></div><div style="display:contents" dir="ltr"><figure id="2d3e974a-316e-81d7-88fe-d1c56b3fec27"><div class="source"><a href="TimbreCLIP%20Connecting%20Timbre,%20Text%20and%20Images/chorus_wet_mix_0.3.wav">https://s3-us-west-2.amazonaws.com/secure.notion-static.com/99782781-f362-4de8-a130-7ab3ad79499a/chorus_wet_mix_0.3.wav</a></div></figure></div><div style="display:contents" dir="auto"><p id="2d3e974a-316e-81cf-99bc-e36ac8c9ac80" class="">
+</p></div></div></div><div style="display:contents" dir="auto"><div id="2d3e974a-316e-8189-89ee-f91282a8ba66" style="width:100%" class="column"><div style="display:contents" dir="auto"><p id="2d3e974a-316e-81ab-969b-ce01abc5bfd7" class="">Mix:0.4</p></div><div style="display:contents" dir="ltr"><figure id="2d3e974a-316e-8109-9fbc-c806c9f16b33" class="image"><a href="TimbreCLIP%20Connecting%20Timbre,%20Text%20and%20Images/chorus_wet_mix_0.4.png"><img style="width:144px" src="TimbreCLIP%20Connecting%20Timbre,%20Text%20and%20Images/chorus_wet_mix_0.4.png"/></a></figure></div><div style="display:contents" dir="ltr"><figure id="2d3e974a-316e-81ff-bd81-eb67696be705"><div class="source"><a href="TimbreCLIP%20Connecting%20Timbre,%20Text%20and%20Images/chorus_wet_mix_0.4.wav">https://s3-us-west-2.amazonaws.com/secure.notion-static.com/bfdb062e-48a8-46f0-9589-786277a45074/chorus_wet_mix_0.4.wav</a></div></figure></div></div></div><div style="display:contents" dir="auto"><div id="2d3e974a-316e-8199-828f-c1065ae328a6" style="width:100.00000000000003%" class="column"><div style="display:contents" dir="auto"><p id="2d3e974a-316e-81c3-aa0b-f0cf8aa49d0c" class="">Mix:0.5</p></div><div style="display:contents" dir="ltr"><figure id="2d3e974a-316e-811b-be14-de3846a42264" class="image"><a href="TimbreCLIP%20Connecting%20Timbre,%20Text%20and%20Images/chorus_wet_mix_0.5.png"><img style="width:144px" src="TimbreCLIP%20Connecting%20Timbre,%20Text%20and%20Images/chorus_wet_mix_0.5.png"/></a></figure></div><div style="display:contents" dir="ltr"><figure id="2d3e974a-316e-81c2-9675-cf9992204668"><div class="source"><a href="TimbreCLIP%20Connecting%20Timbre,%20Text%20and%20Images/chorus_wet_mix_0.5.wav">https://s3-us-west-2.amazonaws.com/secure.notion-static.com/5e0cceeb-6d65-4457-80b1-2e6ba528bb17/chorus_wet_mix_0.5.wav</a></div></figure></div></div></div></div></div><div style="display:contents" dir="auto"><h3 id="2d3e974a-316e-81e9-b70d-e4ac6c984f76" class="">Reverb</h3></div><div style="display:contents" dir="auto"><div id="2d3e974a-316e-81eb-8c16-cb41d4086852" class="column-list"><div style="display:contents" dir="auto"><div id="2d3e974a-316e-812e-abad-e5a3ce83b55a" style="width:20%" class="column"><div style="display:contents" dir="auto"><p id="2d3e974a-316e-81e5-ab54-f2481d6bb7d2" class="">Clean</p></div><div style="display:contents" dir="ltr"><figure id="2d3e974a-316e-8190-ad17-cc315f96ef2b" class="image"><a href="TimbreCLIP%20Connecting%20Timbre,%20Text%20and%20Images/clean%203.png"><img style="width:144px" src="TimbreCLIP%20Connecting%20Timbre,%20Text%20and%20Images/clean%203.png"/></a></figure></div><div style="display:contents" dir="ltr"><figure id="2d3e974a-316e-8106-a881-fb73c533c400"><div class="source"><a href="TimbreCLIP%20Connecting%20Timbre,%20Text%20and%20Images/clean%203.wav">https://s3-us-west-2.amazonaws.com/secure.notion-static.com/374ca5da-9ab6-49af-a67d-c4622f209a90/clean.wav</a></div></figure></div></div></div><div style="display:contents" dir="auto"><div id="2d3e974a-316e-8125-9460-edeaa418c755" style="width:20%" class="column"><div style="display:contents" dir="auto"><p id="2d3e974a-316e-817f-8a31-de4d9ee50007" class="">Mix:0.2</p></div><div style="display:contents" dir="ltr"><figure id="2d3e974a-316e-81b9-b902-e81b40ca9db3" class="image"><a href="TimbreCLIP%20Connecting%20Timbre,%20Text%20and%20Images/reverb_wet_mix_0.2.png"><img style="width:144px" src="TimbreCLIP%20Connecting%20Timbre,%20Text%20and%20Images/reverb_wet_mix_0.2.png"/></a></figure></div><div style="display:contents" dir="ltr"><figure id="2d3e974a-316e-8189-a8ee-d9c0784b5172"><div class="source"><a href="TimbreCLIP%20Connecting%20Timbre,%20Text%20and%20Images/reverb_wet_mix_0.2.wav">https://s3-us-west-2.amazonaws.com/secure.notion-static.com/8cf68255-0c52-4391-b47f-7b64a47d6ef8/reverb_wet_mix_0.2.wav</a></div></figure></div></div></div><div style="display:contents" dir="auto"><div id="2d3e974a-316e-81c3-b1ee-e28ed1290593" style="width:20%" class="column"><div style="display:contents" dir="auto"><p id="2d3e974a-316e-811d-898b-ea585d90ce88" class="">Mix:0.3</p></div><div style="display:contents" dir="ltr"><figure id="2d3e974a-316e-815f-a7a4-e6516c3d9b3e" class="image"><a href="TimbreCLIP%20Connecting%20Timbre,%20Text%20and%20Images/reverb_wet_mix_0.3.png"><img style="width:144px" src="TimbreCLIP%20Connecting%20Timbre,%20Text%20and%20Images/reverb_wet_mix_0.3.png"/></a></figure></div><div style="display:contents" dir="ltr"><figure id="2d3e974a-316e-8107-b280-fa05060ac5e5"><div class="source"><a href="TimbreCLIP%20Connecting%20Timbre,%20Text%20and%20Images/reverb_wet_mix_0.3.wav">https://s3-us-west-2.amazonaws.com/secure.notion-static.com/3c73b417-dba7-433b-8748-fee581a834bc/reverb_wet_mix_0.3.wav</a></div></figure></div></div></div><div style="display:contents" dir="auto"><div id="2d3e974a-316e-81f6-a07c-cb39acc9e5c6" style="width:20%" class="column"><div style="display:contents" dir="auto"><p id="2d3e974a-316e-812f-a507-da56c235b588" class="">Mix:0.4</p></div><div style="display:contents" dir="ltr"><figure id="2d3e974a-316e-819c-9aae-d158273a91a3" class="image"><a href="TimbreCLIP%20Connecting%20Timbre,%20Text%20and%20Images/reverb_wet_mix_0.4.png"><img style="width:144px" src="TimbreCLIP%20Connecting%20Timbre,%20Text%20and%20Images/reverb_wet_mix_0.4.png"/></a></figure></div><div style="display:contents" dir="ltr"><figure id="2d3e974a-316e-81b3-89ea-c810ffc4313f"><div class="source"><a href="TimbreCLIP%20Connecting%20Timbre,%20Text%20and%20Images/reverb_wet_mix_0.4.wav">https://s3-us-west-2.amazonaws.com/secure.notion-static.com/259a818c-8eb5-411d-8223-69c97fb13e36/reverb_wet_mix_0.4.wav</a></div></figure></div></div></div><div style="display:contents" dir="auto"><div id="2d3e974a-316e-8188-8bc4-e64b8408e58f" style="width:20%" class="column"><div style="display:contents" dir="auto"><p id="2d3e974a-316e-81b9-b047-cc4bd3e1d80f" class="">Mix:0.5</p></div><div style="display:contents" dir="ltr"><figure id="2d3e974a-316e-81d3-960a-d25c351f3c4b" class="image"><a href="TimbreCLIP%20Connecting%20Timbre,%20Text%20and%20Images/reverb_wet_mix_0.5.png"><img style="width:144px" src="TimbreCLIP%20Connecting%20Timbre,%20Text%20and%20Images/reverb_wet_mix_0.5.png"/></a></figure></div><div style="display:contents" dir="ltr"><figure id="2d3e974a-316e-8196-9451-d315e4c3f796"><div class="source"><a href="TimbreCLIP%20Connecting%20Timbre,%20Text%20and%20Images/reverb_wet_mix_0.5.wav">https://s3-us-west-2.amazonaws.com/secure.notion-static.com/fd51b3f8-aff9-45ad-bd52-f3e489c63a24/reverb_wet_mix_0.5.wav</a></div></figure></div></div></div></div></div></div></details></div><div style="display:contents" dir="auto"><details open=""><summary style="font-weight:600;font-size:1.875em;line-height:1.3;margin:0">III) Text attributes used in training</summary><div class="indented"><div style="display:contents" dir="ltr"><figure id="2d3e974a-316e-81a8-b30f-d08917d2bde7" class="image"><a href="TimbreCLIP%20Connecting%20Timbre,%20Text%20and%20Images/Text_attributes_(5).png"><img style="width:864px" src="TimbreCLIP%20Connecting%20Timbre,%20Text%20and%20Images/Text_attributes_(5).png"/></a></figure></div><div style="display:contents" dir="auto"><p id="2d3e974a-316e-815d-9897-ca425e935f56" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2d3e974a-316e-81e7-8c54-e2b430e2ede8" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2d3e974a-316e-81f5-8c6b-efb09a0f45ea" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2d3e974a-316e-81ac-9f4f-d85a25209043" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2d3e974a-316e-81cb-b919-c0b9e4fb8736" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2d3e974a-316e-8183-9d8c-d605552c3db2" class="">
+</p></div><div style="display:contents" dir="auto"><p id="2d3e974a-316e-81db-a390-d6d87622bbdb" class="">
+</p></div></div></details></div><div style="display:contents" dir="auto"><p id="2d3e974a-316e-8110-af72-daa034ca2dd6" class="">
+</p></div></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>
